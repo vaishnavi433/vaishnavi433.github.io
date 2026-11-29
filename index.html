@@ -3510,6 +3510,7 @@ async function adminApi(path, init = {}){
   return (await r.json()).data;
 }
 async function fetchPublished(){
+  if (location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
   try {
     const r = await fetch(`/api/interactions/${PAGE_ID}`, {signal: AbortSignal.timeout(1500)});
     if (r.ok) PUBLISHED = (await r.json()).data;
