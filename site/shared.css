@@ -1,0 +1,118 @@
+/* Shared by index.html and blog.html: brand fonts, tokens, base reset and the admin drawer. */
+/* Brand fonts from the Era Brand Assets drive. Licensed: keep this folder internal. */
+@font-face{font-family:"FC Nib";font-weight:300;font-style:normal;font-display:block;src:url(/site/fonts/FCNib-Light.otf) format("opentype")}
+@font-face{font-family:"FC Nib";font-weight:400;font-style:normal;font-display:block;src:url(/site/fonts/FCNib-Regular.otf) format("opentype")}
+@font-face{font-family:"FC Nib";font-weight:600;font-style:normal;font-display:block;src:url(/site/fonts/FCNib-SemiBold.otf) format("opentype")}
+@font-face{font-family:"FC Nib";font-weight:700;font-style:normal;font-display:block;src:url(/site/fonts/FCNib-Bold.otf) format("opentype")}
+@font-face{font-family:"FC Nib";font-weight:900;font-style:normal;font-display:block;src:url(/site/fonts/FCNib-Black.otf) format("opentype")}
+@font-face{font-family:"FC Nib";font-weight:400;font-style:italic;font-display:block;src:url(/site/fonts/FCNib-Italic.otf) format("opentype")}
+@font-face{font-family:"ABC Areal";font-weight:400;font-style:normal;font-display:block;src:url(/site/fonts/ABCAreal-Regular.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal";font-weight:500;font-style:normal;font-display:block;src:url(/site/fonts/ABCAreal-Medium.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal";font-weight:700;font-style:normal;font-display:block;src:url(/site/fonts/ABCAreal-Bold.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal Semi Mono";font-weight:400;font-style:normal;font-display:block;src:url(/site/fonts/ABCArealSemiMono-Regular.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal Semi Mono";font-weight:500;font-style:normal;font-display:block;src:url(/site/fonts/ABCArealSemiMono-Medium.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal Semi Mono";font-weight:700;font-style:normal;font-display:block;src:url(/site/fonts/ABCArealSemiMono-Bold.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal Mono";font-weight:400;font-style:normal;font-display:block;src:url(/site/fonts/ABCArealMono-Regular.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal Mono";font-weight:500;font-style:normal;font-display:block;src:url(/site/fonts/ABCArealMono-Medium.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal Mono";font-weight:700;font-style:normal;font-display:block;src:url(/site/fonts/ABCArealMono-Bold.woff2) format("woff2")}
+@font-face{font-family:"ABC Areal";font-weight:400;font-style:italic;font-display:block;src:url(/site/fonts/ABCAreal-RegularItalic.woff2) format("woff2")}
+
+:root{
+  --ink:#5a4c38; --nav-ink:#7b6545; --foot-ink:#857c6d; --foot-small:#857c6d;
+  --areal:"ABC Areal", Arial, Helvetica, sans-serif;
+  --areal-mono:"ABC Areal Semi Mono", ui-monospace, Menlo, monospace;
+  --nib:"FC Nib", Georgia, serif;
+  /* admin */
+  --a-bg:#F4F4F2; --a-surface:#FFFFFF; --a-ink:#16161A; --a-muted:#6B6B73; --a-line:#DEDED9;
+  --a-accent:#E2572B; --a-accent-soft:#FBE7DF; --admin-w:360px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:#fff;overflow-x:hidden;font-family:var(--areal)}
+/* No sideways scroll on phones: the hand, the carousel row and the blog collage run past the screen edge on purpose. Clip on both
+   html and body (iOS Safari ignores overflow on body alone); clip, unlike hidden, makes no scroll container, so the window keeps scrolling. */
+@supports (overflow-x:clip){html,body{overflow-x:clip;overscroll-behavior-x:none}}
+img{display:block}
+
+/* ---------- admin drawer ---------- */
+#admin{position:fixed;top:0;right:0;width:var(--admin-w);height:100dvh;overflow:auto;z-index:100;background:var(--a-bg);color:var(--a-ink);
+  border-left:1px solid var(--a-line);font:13px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;padding:0 0 40px}
+#admin[hidden]{display:none}
+#admin h1{font-size:15px;margin:0}
+#admin .bar{position:sticky;top:0;z-index:2;background:var(--a-bg);border-bottom:1px solid var(--a-line);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+#admin .bar-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#admin .bar-row h1{margin-right:auto}
+#admin button,#admin select,#admin input{font:inherit;color:inherit}
+#admin .btn{border:1px solid var(--a-line);background:var(--a-surface);border-radius:7px;padding:5px 9px;cursor:pointer}
+#admin .btn:hover{border-color:var(--a-muted)}
+#admin .btn.primary{background:var(--a-ink);color:#fff;border-color:var(--a-ink)}
+#admin .hint{color:var(--a-muted);font-size:12px;margin:0}
+#admin section{margin:10px 10px 0;background:var(--a-surface);border:1px solid var(--a-line);border-radius:10px}
+#admin section.off .rows{opacity:.45}
+#admin .sec-head{display:flex;align-items:center;gap:8px;padding:10px 12px}
+#admin .sec-head b{flex:1;font-size:13px}
+#admin .sec-note{margin:0;padding:0 12px 8px;color:var(--a-muted);font-size:12px}
+#admin .rows{display:flex;flex-direction:column;gap:2px;padding:0 12px 12px}
+#admin .row{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center;padding:3px 0}
+#admin .row label{font-size:12px;color:var(--a-ink)}
+#admin .row output{font-variant-numeric:tabular-nums;font-size:12px;color:var(--a-muted);text-align:right}
+#admin .row input[type=range]{grid-column:1 / -1;width:100%;accent-color:var(--a-accent);margin:0}
+#admin .row select{grid-column:2;max-width:170px;border:1px solid var(--a-line);border-radius:6px;padding:3px 4px;background:var(--a-surface)}
+#admin .row.check{grid-template-columns:auto 1fr}
+#admin .row.check input{accent-color:var(--a-accent);margin:0}
+#admin .sub{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--a-muted);margin:8px 0 2px}
+#admin .switch{position:relative;width:34px;height:20px;border-radius:10px;background:#cfcfca;border:0;padding:0;cursor:pointer;flex:none}
+#admin .switch::after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+#admin .switch[aria-checked=true]{background:var(--a-accent)}
+#admin .switch[aria-checked=true]::after{left:17px}
+/* dropdown sections (admin-fold.js) */
+#admin section.fold .sec-head{cursor:pointer}
+#admin .fold-btn{display:flex;align-items:center;gap:8px;flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;cursor:pointer}
+#admin .fold-btn b{flex:1}
+#admin .chev{width:7px;height:7px;border-right:1.5px solid var(--a-muted);border-bottom:1.5px solid var(--a-muted);transform:rotate(45deg);margin:0 3px 3px 1px;transition:transform .15s;flex:none}
+#admin section.shut .chev{transform:rotate(-45deg);margin:0 3px 0 0}
+#admin section.shut > :not(.sec-head){display:none}
+#admin section.changed .fold-btn b::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--a-accent);margin-left:6px;vertical-align:middle}
+/* unpublished-changes banner and publish controls */
+#admin .pub{border-radius:8px;padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+#admin .pub.dirty{background:var(--a-accent-soft);border:1px solid var(--a-accent)}
+#admin .pub-note{margin:0;font-size:12px;font-weight:600;color:var(--a-ink)}
+#admin details{margin:10px 10px 0;background:var(--a-surface);border:1px solid var(--a-line);border-radius:10px;padding:10px 12px}
+#admin summary{cursor:pointer;font-weight:600}
+#admin .note-item{margin:8px 0 0;padding-left:10px;border-left:2px solid var(--a-line);white-space:pre-line;font-size:12px}
+#admin .note-item b{display:block;font-weight:600}
+#admin .status{font-size:12px;padding:6px 8px;border-radius:6px;background:var(--a-accent-soft);margin:4px 0}
+#adminToggle{position:fixed;right:14px;bottom:14px;z-index:101;border:1px solid var(--a-line);background:var(--a-ink);color:#fff;border-radius:999px;padding:8px 14px;
+  font:600 12px system-ui,-apple-system,sans-serif;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+body.admin-open #adminToggle{right:calc(var(--admin-w) + 14px)}
+#adminToggle{display:none}
+#admin .lgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}
+#admin .ltile{position:relative;aspect-ratio:1/1.1;border:1px solid var(--a-line);background:var(--a-surface);border-radius:7px;padding:0;display:grid;place-items:center;cursor:pointer;color:var(--a-ink);overflow:hidden}
+#admin .ltile:hover{border-color:var(--a-accent)}
+#admin .ltile.want{background:var(--a-accent-soft)}
+#admin .ltile .lab{position:absolute;top:2px;left:5px;font-size:10px;font-weight:600}
+#admin .ltile .cnt{position:absolute;bottom:2px;right:5px;font-size:9px;color:var(--a-muted)}
+#admin .ltile .ghost{font:600 22px var(--nib);color:#cfcfca}
+#admin .ltile svg{max-width:80%;height:auto;max-height:34px}
+
+/* ---------- footer (site/partials/footer.html), the same on the home page and the blog posts.
+   Each page places #footer and #footerM. Below 768px (html.mobile) the phone footer replaces the paper-clip one. ---------- */
+.foot-links{position:absolute;left:560px;top:153px;width:345px;display:flex;justify-content:space-between;align-items:flex-start;
+  font-family:var(--areal);font-size:18px;line-height:1.1;color:var(--foot-ink);text-transform:capitalize;white-space:nowrap}
+.foot-links div{display:flex;flex-direction:column;gap:6px}
+.foot-links p{margin:0}
+/* Figma masks 3378:6254 (fades top and bottom) and 3378:6256 (fades the left edge), offset to the head's box */
+.clip-head{mask-image:linear-gradient(transparent,#000 18%,#000 82%,transparent),linear-gradient(90deg,transparent,#000 27%);mask-size:31px 80.172px;mask-position:-5.551px 0,-8.551px 0;mask-repeat:no-repeat;mask-composite:intersect}
+.foot-links a,.foot-links-m a{color:inherit;text-decoration:none}
+.foot-links a:hover,.foot-links-m a:hover{text-decoration:underline}
+.foot-small{position:absolute;left:50%;top:304px;width:600px;transform:translateX(-50%);margin:0;font-size:13px;line-height:1.2;color:var(--foot-small);text-align:center}
+/* the phone footer: type and spacing from the iPhone skeleton 3349:5070 */
+#footerM{display:none}
+.foot-links-m{position:absolute;left:67px;top:113px;display:flex;flex-direction:column;gap:35px;font-family:var(--areal);font-size:18px;line-height:1.1;
+  color:var(--foot-ink);text-transform:capitalize;white-space:nowrap}
+.foot-links-m div{display:flex;flex-direction:column;gap:6px}
+.foot-links-m p{margin:0}
+.foot-small-m{position:absolute;left:191.5px;top:383px;transform:translateX(-50%);margin:0;font-size:13px;line-height:1.2;color:var(--foot-small);text-align:center;white-space:nowrap;--dw-k:1.3}
+.foot-small-m .dw-svg{width:calc(var(--dw-w) * var(--dw-k,1)) !important;height:auto !important}   /* the "love" doodle grows with the text */
+html.mobile #footer{display:none}
+html.mobile #footerM{display:block}
