@@ -447,12 +447,15 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   .fn-kicker{margin:0 0 1px;font-family:"Caveat",cursive;font-size:14px;letter-spacing:.04em;color:#785B2B;transform:rotate(-1.2deg)}
   .fn-title{margin:0 0 4px;font-family:"Caveat",cursive;font-weight:700;font-size:23px;line-height:1;color:#231A13;transform:rotate(0.6deg)}
   /* Vintage Vinyl Player + Artist Face + Dancing People mode for music keepsakes */
-  #scDrawer.music-mode{width:410px;min-height:auto;padding:12px 14px 14px;background-image:none !important;justify-content:flex-start}
+  #scDrawer.music-mode{width:410px;min-height:auto;padding:12px 14px 16px;background-image:none !important;justify-content:flex-start;position:relative}
   #scDrawer.music-mode .scd-head{display:none}
   #scDrawer.music-mode .scd-ticket-body,#scDrawer.music-mode .tweet-wrap{display:none}
-  .vinyl-wrap{display:none;flex-direction:column;align-items:center;width:100%}
+  .vinyl-wrap{display:none;flex-direction:column;align-items:center;width:100%;position:relative}
   #scDrawer.music-mode .vinyl-wrap{display:flex}
-  .vinyl-stage{position:relative;width:370px;margin:132px auto 6px;user-select:none;cursor:pointer}
+  .vinyl-close-btn{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;background:#231A13;color:#FFFDF9;border:0;font-size:16px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10;transition:transform 160ms ease,background 160ms ease;box-shadow:0 3px 8px rgba(35,26,19,.2)}
+  .vinyl-close-btn:hover{transform:scale(1.1);background:#785B2B}
+  .vinyl-stage{position:relative;width:370px;margin:120px auto 10px;user-select:none;cursor:pointer;transition:transform 180ms ease}
+  .vinyl-stage:hover{transform:scale(1.02)}
   .vinyl-player-img{width:100%;height:auto;display:block;position:relative;z-index:2;pointer-events:none}
   .vinyl-artist-disc{position:absolute;left:35.27%;top:20.73%;width:128px;height:128px;transform:translate(-50%,-50%) scaleY(0.46) rotate(-2deg);z-index:3;pointer-events:none;border-radius:50%;overflow:hidden;box-shadow:0 0 0 4px #1d1b18,0 4px 14px rgba(0,0,0,.45)}
   .vinyl-artist-face{width:100%;height:100%;object-fit:cover;display:block;border-radius:50%}
@@ -468,6 +471,14 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   }
   .vinyl-wrap.playing .vinyl-artist-face{animation:vinylSpin 4.2s linear infinite}
   .vinyl-wrap.playing .vinyl-dancers-img{animation:danceGroove 0.92s ease-in-out infinite alternate}
+  .vinyl-audio-bar{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:360px;margin:8px auto 0;padding:8px 12px;background:#FAF6EE;border:1.5px solid #231A13;border-radius:22px;box-shadow:0 6px 16px rgba(35,26,19,.12);box-sizing:border-box;gap:10px}
+  .vinyl-toggle-btn{display:inline-flex;align-items:center;gap:6px;background:#231A13;color:#FFFDF9;border:0;border-radius:14px;padding:6px 12px;font-family:var(--areal-mono);font-size:12px;font-weight:600;cursor:pointer;transition:transform 160ms ease,background 160ms ease;white-space:nowrap}
+  .vinyl-toggle-btn:hover{transform:scale(1.04);background:#785B2B}
+  .vinyl-track-info{display:flex;flex-direction:column;flex:1;min-width:0;text-align:left}
+  .vinyl-track-title{margin:0;font-family:"Caveat",cursive;font-size:17px;font-weight:700;line-height:1.15;color:#231A13;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vinyl-track-hint{margin:2px 0 0;font-family:var(--areal-mono);font-size:10px;color:#785B2B;letter-spacing:.02em}
+  .vinyl-spotify-link{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#1DB954;color:#FFF;text-decoration:none;transition:transform 160ms ease;flex-shrink:0}
+  .vinyl-spotify-link:hover{transform:scale(1.1)}
   .fn-body{margin:0;font-family:"Reenie Beanie","Caveat",cursive;font-size:20px;line-height:1.02;letter-spacing:.01em;color:#231A13;opacity:.94;transform:rotate(-0.6deg)}
   .fn-map{margin-top:5px;font-family:"Caveat",cursive;font-weight:700;font-size:14px;color:#785B2B;text-decoration:underline}
   .fn-map:hover{color:#2B2118}
@@ -488,7 +499,9 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   html.mobile #scDrawer.placemat-mode{width:100%;padding:14px}
   html.mobile .food-note-card{width:100%;padding:28px 20px;margin-top:140px}
   html.mobile #scDrawer.music-mode{width:100%;max-width:330px}
-  html.mobile .vinyl-stage{width:100%;max-width:300px;margin:90px auto 6px}
+  html.mobile .vinyl-stage{width:100%;max-width:300px;margin:80px auto 6px}
+  html.mobile .vinyl-audio-bar{max-width:300px;padding:6px 10px}
+  html.mobile .vinyl-track-title{font-size:15px}
 
 </style>
 </head>
@@ -693,22 +706,22 @@ html.mobile #s2Copy.opt-final{margin-left:0}
       </button>
 
       <!-- Scattered Music Artists (click to open live Spotify player) -->
-      <button type="button" class="sc-item" style="width:168px;transform:translate(565px,445px) rotate(-4deg);--px:220px;--py:430px;--pr:-3deg" data-label="./site/assets/personal/lbl-2.png" data-kicker="Music · Spotify" data-title="Sufjan Stevens" data-quote="Carrie &amp; Lowell — quiet acoustic storytelling that breaks your heart gently." data-note="Hit play below to listen right here." data-embed="https://open.spotify.com/embed/artist/4MXUO7sVCaFgFjoTI5ox5c?utm_source=generator&theme=0" data-link="https://open.spotify.com/artist/4MXUO7sVCaFgFjoTI5ox5c">
+      <button type="button" class="sc-item" style="width:168px;transform:translate(565px,445px) rotate(-4deg);--px:220px;--py:430px;--pr:-3deg" data-label="./site/assets/personal/lbl-2.png" data-kicker="Music · Spotify" data-title="Sufjan Stevens" data-track="Fourth of July" data-audio="./site/assets/music/sufjan.m4a" data-quote="Carrie &amp; Lowell — quiet acoustic storytelling that breaks your heart gently." data-note="Hit play below to listen right here." data-embed="https://open.spotify.com/embed/artist/4MXUO7sVCaFgFjoTI5ox5c?utm_source=generator&theme=0" data-link="https://open.spotify.com/artist/4MXUO7sVCaFgFjoTI5ox5c">
         <img src="./site/assets/personal/sufjan.jpg" alt="Sufjan Stevens">
         <span class="sc-tag">♪ Sufjan Stevens</span>
       </button>
 
-      <button type="button" class="sc-item" style="width:160px;transform:translate(455px,675px) rotate(6deg);--px:150px;--py:515px;--pr:7deg" data-label="./site/assets/personal/lbl-4.png" data-kicker="Music · Spotify" data-title="Patrick Watson" data-quote="Cinematic piano &amp; dream folk — made for late-night walks." data-note="Pairs with the dancing couple on CH 02." data-embed="https://open.spotify.com/embed/artist/7bPs6jf983f0bjRAt1yxDM?utm_source=generator&theme=0" data-link="https://open.spotify.com/artist/7bPs6jf983f0bjRAt1yxDM">
+      <button type="button" class="sc-item" style="width:160px;transform:translate(455px,675px) rotate(6deg);--px:150px;--py:515px;--pr:7deg" data-label="./site/assets/personal/lbl-4.png" data-kicker="Music · Spotify" data-title="Patrick Watson" data-track="Je te laisserai des mots" data-audio="./site/assets/music/patrick-watson.m4a" data-quote="Cinematic piano &amp; dream folk — made for late-night walks." data-note="Pairs with the dancing couple on CH 02." data-embed="https://open.spotify.com/embed/artist/7bPs6jf983f0bjRAt1yxDM?utm_source=generator&theme=0" data-link="https://open.spotify.com/artist/7bPs6jf983f0bjRAt1yxDM">
         <img src="./site/assets/personal/patrick-watson.jpg" alt="Patrick Watson">
         <span class="sc-tag">♪ Patrick Watson</span>
       </button>
 
-      <button type="button" class="sc-item" style="width:175px;transform:translate(690px,650px) rotate(-3deg);--px:295px;--py:490px;--pr:-5deg" data-label="./site/assets/personal/lbl-3.png" data-kicker="Music · Spotify" data-title="Elton John" data-quote="Timeless piano, big sunglasses &amp; songs everyone knows by heart." data-note="Instant mood booster." data-embed="https://open.spotify.com/embed/artist/3PhoLpVuITZKcymswpck5b?utm_source=generator&theme=0" data-link="https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b">
+      <button type="button" class="sc-item" style="width:175px;transform:translate(690px,650px) rotate(-3deg);--px:295px;--py:490px;--pr:-5deg" data-label="./site/assets/personal/lbl-3.png" data-kicker="Music · Spotify" data-title="Elton John" data-track="Rocket Man" data-audio="./site/assets/music/elton-john.m4a" data-quote="Timeless piano, big sunglasses &amp; songs everyone knows by heart." data-note="Instant mood booster." data-embed="https://open.spotify.com/embed/artist/3PhoLpVuITZKcymswpck5b?utm_source=generator&theme=0" data-link="https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b">
         <img src="./site/assets/personal/elton-john.jpg" alt="Elton John">
         <span class="sc-tag">♪ Elton John</span>
       </button>
 
-      <button type="button" class="sc-item" style="width:146px;transform:translate(565px,810px) rotate(5deg);--px:70px;--py:520px;--pr:4deg" data-label="./site/assets/personal/lbl-6.png" data-kicker="Music · Spotify" data-title="Videoclub" data-quote="French synth-pop — Amour Plastique, Roi &amp; nostalgic CRT glow." data-note="Concert nights &amp; French indie energy." data-embed="https://open.spotify.com/embed/album/2DyHxs51BTLLS5ZUWr4ApZ?utm_source=generator&theme=0" data-link="https://open.spotify.com/album/2DyHxs51BTLLS5ZUWr4ApZ">
+      <button type="button" class="sc-item" style="width:146px;transform:translate(565px,810px) rotate(5deg);--px:70px;--py:520px;--pr:4deg" data-label="./site/assets/personal/lbl-6.png" data-kicker="Music · Spotify" data-title="Videoclub" data-track="Amour plastique" data-audio="./site/assets/music/videoclub.m4a" data-quote="French synth-pop — Amour Plastique, Roi &amp; nostalgic CRT glow." data-note="Concert nights &amp; French indie energy." data-embed="https://open.spotify.com/embed/album/2DyHxs51BTLLS5ZUWr4ApZ?utm_source=generator&theme=0" data-link="https://open.spotify.com/album/2DyHxs51BTLLS5ZUWr4ApZ">
         <img src="./site/assets/personal/videoclub.jpg" alt="Videoclub">
         <span class="sc-tag">♪ Videoclub</span>
       </button>
@@ -847,13 +860,27 @@ html.mobile #s2Copy.opt-final{margin-left:0}
           </div>
         </div>
         <div class="vinyl-wrap playing" id="scdVinylWrap">
-          <div class="vinyl-stage" title="Click to toggle dance &amp; spin">
+          <button type="button" class="vinyl-close-btn" id="scdVinylClose" aria-label="Close music player" title="Close">✕</button>
+          <div class="vinyl-stage" id="scdVinylStage" title="Click to toggle music playback &amp; dance">
             <img class="vinyl-player-img" src="./site/assets/personal/vinyl-player.png" alt="Vintage vinyl player">
             <div class="vinyl-artist-disc">
               <img id="scdArtistFace" class="vinyl-artist-face" src="./site/assets/personal/sufjan.jpg" alt="Sufjan Stevens">
             </div>
             <img class="vinyl-dancers-img" src="./site/assets/personal/vinyl-dancers.png" alt="People dancing on vinyl">
           </div>
+          <div class="vinyl-audio-bar">
+            <button type="button" id="scdDanceBtn" class="vinyl-toggle-btn" aria-label="Toggle playback">
+              <span id="scdPlayIcon" class="vinyl-btn-icon">⏸</span> <span id="scdBtnText">Pause</span>
+            </button>
+            <div class="vinyl-track-info">
+              <p id="scdTrackTitle" class="vinyl-track-title">Sufjan Stevens — Fourth of July</p>
+              <p class="vinyl-track-hint">✦ click vinyl to play / pause</p>
+            </div>
+            <a id="scdMusicLink" class="vinyl-spotify-link" href="https://open.spotify.com/artist/4MXUO7sVCaFgFjoTI5ox5c" target="_blank" rel="noopener" title="Open in Spotify">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.494 17.306c-.215.352-.676.463-1.028.247-2.817-1.722-6.362-2.112-10.539-1.157-.402.093-.804-.158-.896-.56-.092-.403.159-.805.56-.897 4.571-1.045 8.492-.596 11.656 1.339.352.215.463.676.247 1.028zm1.467-3.262c-.27.44-.846.578-1.287.308-3.225-1.982-8.142-2.557-11.958-1.399-.498.151-1.03-.134-1.181-.632-.152-.499.134-1.031.632-1.181 4.368-1.326 9.776-.682 13.486 1.617.441.27.579.847.308 1.287zm.126-3.41c-3.868-2.296-10.248-2.508-13.941-1.387-.593.18-1.222-.16-1.402-.753-.18-.593.16-1.222.753-1.402 4.24-1.287 11.278-1.043 15.733 1.602.533.317.708 1.01.392 1.543-.316.533-1.009.708-1.535.397z"/></svg>
+            </a>
+          </div>
+          <audio id="scdAudio" preload="auto" loop></audio>
         </div>
       </div>
     </div>
@@ -1355,17 +1382,91 @@ addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
 addEventListener("resize", () => { if ($("#videoModal").classList.contains("open")) setVideoBox(videoOpenRect()); });
 const scStage = $("#suitcaseStage");
 let scZ = 15;
+const scdAudio = $("#scdAudio");
+
+function updateAudioBtn(isPlaying){
+  const playIcon = $("#scdPlayIcon");
+  const btnText = $("#scdBtnText");
+  if (playIcon) playIcon.textContent = isPlaying ? "⏸" : "▶";
+  if (btnText) btnText.textContent = isPlaying ? "Pause" : "Play";
+}
+
+function setVinylPlaying(playing){
+  const vw = $("#scdVinylWrap");
+  if (!scdAudio) return;
+  if (playing){
+    scdAudio.play().then(() => {
+      vw?.classList.add("playing");
+      updateAudioBtn(true);
+    }).catch(e => {
+      // If browser autoplay policies require direct interaction
+      console.log("Audio play postponed:", e);
+      vw?.classList.add("playing");
+      updateAudioBtn(false);
+    });
+  } else {
+    scdAudio.pause();
+    vw?.classList.remove("playing");
+    updateAudioBtn(false);
+  }
+}
+
+function stopVinylMusic(){
+  if (scdAudio){
+    scdAudio.pause();
+    scdAudio.currentTime = 0;
+  }
+  $("#scdVinylWrap")?.classList.remove("playing");
+  updateAudioBtn(false);
+}
+
+if (scdAudio){
+  scdAudio.addEventListener("play", () => {
+    $("#scdVinylWrap")?.classList.add("playing");
+    updateAudioBtn(true);
+  });
+  scdAudio.addEventListener("pause", () => {
+    $("#scdVinylWrap")?.classList.remove("playing");
+    updateAudioBtn(false);
+  });
+  scdAudio.addEventListener("ended", () => {
+    $("#scdVinylWrap")?.classList.remove("playing");
+    updateAudioBtn(false);
+  });
+}
+
+function toggleVinylMusic(){
+  if (!scdAudio) return;
+  if (scdAudio.paused){
+    setVinylPlaying(true);
+  } else {
+    setVinylPlaying(false);
+  }
+}
+
+$("#scdVinylStage")?.addEventListener("click", toggleVinylMusic);
+$("#scdDanceBtn")?.addEventListener("click", e => {
+  e.stopPropagation();
+  toggleVinylMusic();
+});
+$("#scdVinylClose")?.addEventListener("click", () => {
+  $("#scDrawer").hidden = true;
+  stopVinylMusic();
+  $$(".sc-item").forEach(el => el.classList.remove("active"));
+});
+
 function openScItem(item){
   $$(".sc-item").forEach(el => el.classList.remove("active"));
   item.classList.add("active");
   const d = $("#scDrawer");
   d.hidden = false;
   const isFood = item.classList.contains("snack");
-  const isMusic = !isFood && !!item.dataset.embed;
+  const isMusic = !isFood && (!!item.dataset.audio || !!item.dataset.embed);
   d.classList.toggle("placemat-mode", isFood);
   d.classList.toggle("music-mode", isMusic);
   $("#scdKicker").textContent = item.dataset.kicker || "";
   if (isFood){
+    stopVinylMusic();
     const imgEl = item.querySelector("img");
     $("#scdFoodImg").src = imgEl ? imgEl.src : "";
     $("#scdFoodImg").alt = item.dataset.title || "";
@@ -1377,22 +1478,26 @@ function openScItem(item){
     $("#scdSp").style.display = "none";
     $("#scdEmbed").src = "";
     if ($("#scdMusicEmbed")) $("#scdMusicEmbed").src = "";
-    $("#scdVinylWrap")?.classList.remove("playing");
   } else if (isMusic){
     const imgEl = item.querySelector("img");
     if ($("#scdArtistFace")) {
       $("#scdArtistFace").src = imgEl ? imgEl.src : "";
       $("#scdArtistFace").alt = item.dataset.title || "";
     }
-    if ($("#scdMusicTitle")) $("#scdMusicTitle").textContent = item.dataset.title || "";
-    if ($("#scdMusicQuote")) $("#scdMusicQuote").textContent = item.dataset.quote || "";
-    const mEmb = $("#scdMusicEmbed");
-    if (mEmb && mEmb.src !== item.dataset.embed) mEmb.src = item.dataset.embed;
+    const trackLabel = item.dataset.track ? `${item.dataset.title} — ${item.dataset.track}` : (item.dataset.title || "");
+    if ($("#scdTrackTitle")) $("#scdTrackTitle").textContent = trackLabel;
     if ($("#scdMusicLink")) $("#scdMusicLink").href = item.dataset.link || "#";
-    $("#scdVinylWrap")?.classList.add("playing");
-    if ($("#scdDanceBtn")) $("#scdDanceBtn").textContent = "⏸ Pause Dance";
+    if (scdAudio && item.dataset.audio){
+      const targetSrc = item.dataset.audio;
+      if (!scdAudio.src.endsWith(targetSrc.replace(/^\.\//, ""))){
+        scdAudio.src = targetSrc;
+      }
+      scdAudio.currentTime = 0;
+      setVinylPlaying(true);
+    }
     $("#scdEmbed").src = "";
   } else {
+    stopVinylMusic();
     if (item.dataset.label) d.style.setProperty("--lbl-url", `url('${item.dataset.label}')`);
     $("#scdTitle").textContent = item.dataset.title || "";
     $("#scdQuote").textContent = item.dataset.quote || "";
@@ -1400,19 +1505,7 @@ function openScItem(item){
     $("#scdSp").style.display = "none";
     $("#scdEmbed").src = "";
     if ($("#scdMusicEmbed")) $("#scdMusicEmbed").src = "";
-    $("#scdVinylWrap")?.classList.remove("playing");
   }
-}
-$("#scdVinylWrap")?.addEventListener("click", () => {
-  const vw = $("#scdVinylWrap");
-  if (vw) vw.classList.toggle("playing");
-});
-if ($("#scdDanceBtn")) {
-  $("#scdDanceBtn").addEventListener("click", () => {
-    const vw = $("#scdVinylWrap");
-    const playing = vw.classList.toggle("playing");
-    $("#scdDanceBtn").textContent = playing ? "⏸ Pause Dance" : "▶ Play & Dance";
-  });
 }
 $$(".sc-item").forEach(item => {
   // Save original scattered transform & parse base x/y/r for cursor-push spring physics
@@ -1545,9 +1638,10 @@ scStage.addEventListener("pointerleave", () => { scPtr.active = false; });
   }
   requestAnimationFrame(scPhysicsLoop);
 })(performance.now());
-$("#scdClose").addEventListener("click", () => { $("#scDrawer").hidden = true; $$(".sc-item").forEach(el => el.classList.remove("active")); });
+$("#scdClose").addEventListener("click", () => { $("#scDrawer").hidden = true; stopVinylMusic(); $$(".sc-item").forEach(el => el.classList.remove("active")); });
 function toggleSuitcase(){
   const packed = scStage.classList.toggle("packed");
+  if (packed) stopVinylMusic();
   $$(".sc-item:not(.snack)").forEach(el => {
     el.classList.remove("thrown", "dragging", "in-home");
     el.style.zIndex = "";
