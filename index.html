@@ -90,17 +90,19 @@ html.mobile{--admin-w:min(360px,100vw)}
 
 /* nav */
 /* built at 148 x 41.96 and scaled to the admin logo height (Figma 3237:670 is 98 x 28), centred on y 53 */
-#logo{left:40px;top:32.02px;width:64.29px;height:41.96px;pointer-events:auto;transform-origin:0 50%}
-#logoWave{position:absolute;left:0;top:0;width:64.29px;height:41.96px;overflow:visible}
-#logoWave .wave-svg{position:relative;left:-16.07px;top:-44.64px;width:92.83px;height:90.17px;overflow:hidden}
-#logoWave svg{display:block;width:100%;height:100%}
+#logo{left:40px;top:28px;width:46px;height:52px;pointer-events:auto;transform-origin:0 50%;cursor:pointer;z-index:10;display:block;text-decoration:none}
+#logo img{width:100%;height:100%;object-fit:contain;display:block;transform-origin:50% 80%;transition:transform 200ms ease;filter:drop-shadow(0 2px 8px rgba(36,28,20,.12))}
+@keyframes dogWiggle{0%{transform:rotate(0deg) scale(1)}25%{transform:rotate(-10deg) scale(1.08)}50%{transform:rotate(8deg) scale(1.1)}75%{transform:rotate(-5deg) scale(1.06)}100%{transform:rotate(0deg) scale(1)}}
+#logo:hover img{animation:dogWiggle .55s ease-in-out}
+#logo:active img{transform:scale(0.94)}
+#logoWave{display:none}
 #logoWord{display:none}
 /* the cursor becomes the waving hand while the logo waves */
 #waveCursor{position:fixed;left:0;top:0;z-index:300;pointer-events:none;display:none;transform:translate(-50%,-50%)}
 #waveCursor svg{display:block;width:100%;height:100%}
 html.wave-cursor,html.wave-cursor *{cursor:none !important}
 html.wave-cursor #waveCursor{display:block}
-#logo.no-wave #logoWave{background:url(/site/assets/logo.png) left center/148px 41.96px no-repeat}
+#logo.no-wave #logoWave{display:none}
 /* interaction 8: doodles peek out from behind page elements */
 #peekLayer{position:absolute;left:0;top:0;width:0;height:0;z-index:7;pointer-events:none}
 .peek{position:absolute;width:0;height:0}
@@ -526,7 +528,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
 <div id="site">
   <header id="siteHeader">
   <div id="waveCursor" aria-hidden="true"></div>
-  <div id="logo" class="abs" role="img" aria-label="home"><div id="logoWave" aria-hidden="true"><div class="wave-svg"></div></div></div>
+  <a id="logo" class="abs" href="#" role="img" aria-label="vaish portfolio home"><img id="logoDog" src="./site/assets/logo-dog.png" alt="vaish portfolio dog sticker logo"></a>
   <nav id="navIdx" aria-label="Chapters"><a href="#s3a">01 Build</a><a href="#jCopy">02–03 Stories</a><a href="#s5Copy">04 Next</a></nav>
   <a id="navPill" class="abs" href="#waitlist"><img src="./site/assets/paper-texture.png" alt="Say hello"></a>
   <p id="navText">Say hello</p>
@@ -2925,6 +2927,7 @@ function applyLogoSize(){ const k = cfg.i8.logoH / 41.96; $("#logo").style.trans
 const WAVE_MS = 2500;
 const wave = {host: $("#logoWave .wave-svg"), playing: false, timer: 0};
 function injectWave(paused){
+  if (!wave.host) return;
   wave.host.innerHTML = window.HANDWAVE_SVG || "";
   const svg = wave.host.querySelector("svg");
   if (!svg){ $("#logo").classList.add("no-wave"); return; }
@@ -2933,11 +2936,11 @@ function injectWave(paused){
   else wave.host.getAnimations({subtree: true}).forEach(a => { a.playbackRate = cfg.i8.speed / 100; });
 }
 function playWave(force = false){
-  if (!cfg.i8.enabled || (wave.playing && !force)) return;
+  if (cfg.peek.enabled) setTimeout(peekBurst, cfg.peek.delay);
+  if (!wave.host || !cfg.i8.enabled || (wave.playing && !force)) return;
   clearTimeout(wave.timer); wave.playing = true;
   injectWave(false); cursorWave(true);
   wave.timer = setTimeout(() => { injectWave(true); cursorWave(false); wave.playing = false; }, WAVE_MS * 100 / cfg.i8.speed);
-  if (cfg.peek.enabled) setTimeout(peekBurst, cfg.peek.delay);
 }
 function resetWave(){ clearTimeout(wave.timer); wave.playing = false; injectWave(true); cursorWave(false); }
 // The cursor turns into a second copy of the hand for one wave. Its ids are renamed so its
@@ -2946,7 +2949,7 @@ const cursorEl = $("#waveCursor"), cursorPos = {x: -999, y: -999};
 function cursorWave(on){
   const show = on && cfg.i8.cursor && !!window.HANDWAVE_SVG;
   document.documentElement.classList.toggle("wave-cursor", show);
-  if (!show){ cursorEl.replaceChildren(); return; }
+  if (!show || !cursorEl){ if (cursorEl) cursorEl.replaceChildren(); return; }
   // the SVG box is 620 x 600, and the hand fills about 60% of it
   const box = cfg.i8.cursorSize / .6;
   Object.assign(cursorEl.style, {width: `${box}px`, height: `${box * 600 / 620}px`, left: `${cursorPos.x}px`, top: `${cursorPos.y}px`});
@@ -2956,9 +2959,17 @@ function cursorWave(on){
 }
 addEventListener("pointermove", e => {
   cursorPos.x = e.clientX; cursorPos.y = e.clientY;
-  if (cursorEl.firstChild){ cursorEl.style.left = `${e.clientX}px`; cursorEl.style.top = `${e.clientY}px`; }
+  if (cursorEl && cursorEl.firstChild){ cursorEl.style.left = `${e.clientX}px`; cursorEl.style.top = `${e.clientY}px`; }
 }, {passive: true});
-$("#logo").addEventListener("mouseenter", () => playWave());
+const logoEl = $("#logo");
+if (logoEl){
+  logoEl.addEventListener("mouseenter", () => playWave());
+  logoEl.addEventListener("click", e => {
+    e.preventDefault();
+    window.scrollTo({top: 0, behavior: "smooth"});
+    playWave(true);
+  });
+}
 
 const PEEK_DOODLES = [1, 2, 3, 4, 5].map(n => `./site/assets/doodle-peek-${n}.svg`);   // Figma section 3215:3167
 const PEEK_ASPECT = [1782.01 / 1872.03, 1557 / 1485, 1241.99 / 1737.01, 1098 / 1458, 1782 / 1530];
