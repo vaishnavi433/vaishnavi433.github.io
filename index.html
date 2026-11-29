@@ -43,7 +43,7 @@ html{overscroll-behavior-y:none}
 #videoCard{position:absolute;max-width:none;transition:opacity calc(var(--morph) * .35) ease}
 #videoFilmStill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity calc(var(--morph) * .55) ease calc(var(--morph) * .55)}
 #videoFilm{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;opacity:0;transition:opacity calc(var(--morph) * .4) ease calc(var(--morph) * .55)}
-#videoClose{position:absolute;top:20px;right:20px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity calc(var(--morph) * .3) ease calc(var(--morph) * .6)}
+#videoClose{position:fixed;top:24px;right:24px;width:44px;height:44px;border-radius:50%;background:#231A13;border:2px solid rgba(254,247,238,.9);color:#FEF7EE;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;opacity:0;pointer-events:none;transition:opacity calc(var(--morph) * .3) ease calc(var(--morph) * .6);box-shadow:0 6px 20px rgba(0,0,0,.4);z-index:9999}
 #videoModal.open #videoBackdrop,#videoModal.open #videoFilm,#videoModal.open #videoClose{opacity:1}
 #videoModal.open #videoClose{pointer-events:auto}
 #videoModal.open #videoCard,#videoModal.open #videoFilmStill{opacity:0}
@@ -58,6 +58,10 @@ html{overscroll-behavior-y:none}
 /* the hero collage (hand, toys, headline) sits in one box so phones can scale it as a unit */
 #hero{position:absolute;left:-3px;top:-57px;width:1440px;height:0;transform-origin:0 0}   /* FINAL 3341:2884 sits the hero 57px higher and 3px left of Main; inside it everything keeps Main coordinates */
 html.mobile #hero{top:0;left:0}
+html.mobile #siteHeader{position:absolute}
+html.mobile #ctaInput::placeholder{font-size:13.5px}
+html.mobile #objects, html.mobile #objectsTop{z-index:2 !important}
+html.mobile .foot-small-m{position:absolute !important;left:50% !important;top:382px !important;transform:translateX(-50%) !important;margin:0 !important;font-size:11px !important;line-height:1.35 !important;color:var(--foot-small) !important;text-align:center !important;white-space:normal !important;width:290px !important;max-width:82vw !important;box-sizing:border-box !important;--dw-k:1.0}
 
 /* ---------- phones (below 768px): html.mobile, set by layout(). The stage is the real screen width at 1:1, and
    mobileLayout() stacks the sections. Type follows a standard mobile scale: title 24, body 17, caption 14/20, label 12/16. ---------- */
@@ -68,7 +72,7 @@ html.mobile #heroCopy,html.mobile #s3a,html.mobile #s3b,html.mobile #jCopy,html.
 html.mobile #heroCopy,html.mobile #s3a,html.mobile #s3b,html.mobile #jCopy{--dw-k:.85}
 html.mobile #joinCopy{font-size:12px}
 /* the headline wraps "To choose is / to express" at 47px: 594 wide at 90px, scaled to 47 inside the scaled hero */
-html.mobile #headline{left:776.6px;top:151.6px;width:594px;transform:translateX(-50%) scale(1.0754);transform-origin:50% 0}
+html.mobile #headline{left:776.6px;top:151.6px;width:594px;transform:translateX(-50%) scale(1.0754);transform-origin:50% 0;position:absolute !important;z-index:10 !important}
 /* the skeleton draws the hand a little smaller than the toys (0.412 against 0.486 of desktop) */
 html.mobile #hand{scale:.848;translate:-103.9px -6.4px}
 html.mobile #s2Copy{margin-top:0 !important}
@@ -465,17 +469,24 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   .fn-body{margin:0;font-family:"Reenie Beanie","Caveat",cursive;font-size:20px;line-height:1.02;letter-spacing:.01em;color:#231A13;opacity:.94;transform:rotate(-0.6deg)}
   .fn-map{margin-top:5px;font-family:"Caveat",cursive;font-weight:700;font-size:14px;color:#785B2B;text-decoration:underline}
   .fn-map:hover{color:#2B2118}
-  html.mobile #scDrawer.placemat-mode{width:100%;padding:16px}
-  html.mobile .food-note-card{width:100%;padding:40px 46px;margin-top:200px}
-
-  html.mobile #favorites{width:auto}
-  html.mobile .fav-head{flex-direction:column;align-items:flex-start;padding:0}
-  html.mobile .fav-title{font-size:30px}
-  html.mobile #suitcaseStage{width:100%;height:auto;display:flex;flex-direction:column;gap:18px;align-items:center}
-  html.mobile #suitcaseWrap{position:relative;left:auto;top:auto;width:82%;max-width:300px;margin-bottom:18px}
-  html.mobile #retroTV{position:relative;right:auto;top:auto;width:100%;max-width:340px;margin-top:26px}
-  html.mobile .sc-item{position:relative;left:auto;top:auto;transform:none !important;display:inline-block;margin:6px}
-  html.mobile #scDrawer{position:relative;right:auto;bottom:auto;width:100%}
+  html.mobile #favorites{width:100% !important;left:0 !important;padding:0 16px;box-sizing:border-box}
+  html.mobile .fav-head{flex-direction:column;align-items:center;text-align:center;padding:0;margin-bottom:12px}
+  html.mobile .fav-title{font-size:26px}
+  html.mobile .fav-sub{font-size:14px;max-width:320px;margin:6px auto 0}
+  html.mobile #suitcaseStage{position:relative;width:100%;height:auto !important;display:flex;flex-direction:column;gap:12px;align-items:center}
+  html.mobile #suitcaseWrap{position:relative;left:auto;top:auto;width:82%;max-width:270px;margin:6px 0 36px !important}
+  html.mobile #basketWrap{position:relative;left:auto;top:auto;width:66%;max-width:220px;margin:6px 0 36px !important}
+  html.mobile #suitcaseStage.packed .sc-item:not(.snack){display:none !important}
+  html.mobile #suitcaseStage.b-packed .sc-item.snack{display:none !important}
+  html.mobile #suitcaseStage:not(.packed) .sc-item:not(.snack){position:relative !important;left:auto !important;top:auto !important;transform:none !important;display:inline-flex !important;flex-direction:column;align-items:center;margin:8px;max-width:130px;animation:none !important}
+  html.mobile #suitcaseStage:not(.b-packed) .sc-item.snack{position:relative !important;left:auto !important;top:auto !important;transform:none !important;display:inline-flex !important;flex-direction:column;align-items:center;margin:6px;max-width:70px;animation:none !important}
+  html.mobile #retroTV{position:relative;left:auto;right:auto;top:auto;width:90%;max-width:280px;margin:16px auto 0}
+  html.mobile #tvRemote{position:relative;left:auto;top:auto;width:150px;margin:10px auto 0}
+  html.mobile #scDrawer{position:relative;right:auto;bottom:auto;width:100%;max-width:330px;margin:14px auto 0}
+  html.mobile #scDrawer.placemat-mode{width:100%;padding:14px}
+  html.mobile .food-note-card{width:100%;padding:28px 20px;margin-top:140px}
+  html.mobile #scDrawer.music-mode{width:100%;max-width:330px}
+  html.mobile .vinyl-stage{width:100%;max-width:300px;margin:90px auto 6px}
 
 </style>
 </head>
@@ -886,7 +897,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
       <div><p><a href="#carousel">01 what i build</a></p><p><a href="#jCopy">02–03 stories &amp; places</a></p><p><a href="#s5Copy">04 what’s next</a></p><p><a href="#waitlist">05 say hello</a></p></div>
       <div><p><a href="https://x.com/Papaversomnii" target="_blank" rel="noopener">twitter (x)</a></p><p><a href="https://www.linkedin.com/in/vaishnavi-rathod-2158801ab/" target="_blank" rel="noopener">linkedin</a></p><p><a href="https://substack.com/@papaversomniferumm" target="_blank" rel="noopener">substack</a></p><p><a href="https://github.com" target="_blank" rel="noopener">github</a></p></div>
     </div>
-    <p class="foot-small-m">Part problem-solver, part explorer, professional rabbit-hole enthusiast.<br>Into AI, tech, business, and fewer spreadsheets—<br>but I <span class="dword" data-word="love-m" style="--dw-w:21.02px">love<svg class="dw-svg" viewBox="844.00 330.95 21.02 11.08" style="width:21.02px;height:11.08px;top:-0.05px" fill="none" stroke="#785B2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M845.000 338.050 C845.216 338.030 845.776 337.900 846.502 337.360 C847.125 336.890 847.387 336.260 847.598 335.730 C848.328 333.890 847.960 332.510 847.667 332.030 C847.614 331.950 847.470 332.050 847.373 332.190 C847.145 332.540 846.924 333.770 846.654 335.520 C846.457 336.800 846.600 337.520 846.764 338.020 C847.341 339.790 848.182 340.710 848.420 340.910 C848.539 341.010 848.716 341.030 848.881 340.960 C849.046 340.880 849.209 340.680 849.395 340.370 C849.582 340.060 849.788 339.640 850.000 339.210"/><path d="M851.000 337.620 C851.006 337.930 851.070 338.690 851.300 339.010 C851.855 339.770 852.684 339.920 853.090 340.000 C853.246 340.030 853.393 339.820 853.527 339.580 C853.961 338.810 853.987 337.610 854.000 337.110 C854.009 336.750 853.675 336.500 853.323 336.260 C852.950 336.000 852.284 335.970 851.862 336.020 C851.359 336.080 851.062 337.150 851.040 337.600 C851.053 337.710 851.078 337.790 851.143 337.940 C851.209 338.080 851.314 338.280 851.422 338.480"/><path d="M855.000 335.720 C855.009 335.820 855.544 337.090 856.340 338.680 C856.601 339.210 856.649 339.100 856.854 338.210 C857.059 337.320 857.439 335.640 857.652 334.720 C857.865 333.810 857.899 333.710 857.925 333.570 C857.952 333.420 857.969 333.220 858.000 333.000"/><path d="M860.691 336.600 C860.980 336.590 861.960 336.440 863.196 335.900 C863.583 335.730 863.757 335.580 863.877 335.450 C864.014 335.310 864.016 335.050 863.980 334.810 C863.925 334.450 863.473 334.260 863.104 334.110 C862.478 333.840 861.463 334.100 860.859 334.550 C859.732 335.370 859.499 336.170 859.122 337.720 C858.893 338.670 859.045 339.290 859.108 339.430 C859.239 339.730 860.042 339.850 862.106 339.990 C862.613 340.030 862.782 339.950 862.904 339.870 C862.962 339.820 863.012 339.770 863.083 339.640 C863.154 339.520 863.245 339.340 863.405 339.040"/></svg></span> living in the real world even more.</p>
+    <p class="foot-small-m">Part problem-solver, part explorer,<br>professional rabbit-hole enthusiast.<br>Into AI, tech, business, and fewer spreadsheets—<br>but I <span class="dword" data-word="love-m" style="--dw-w:21.02px">love<svg class="dw-svg" viewBox="844.00 330.95 21.02 11.08" style="width:21.02px;height:11.08px;top:-0.05px" fill="none" stroke="#785B2B" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M845.000 338.050 C845.216 338.030 845.776 337.900 846.502 337.360 C847.125 336.890 847.387 336.260 847.598 335.730 C848.328 333.890 847.960 332.510 847.667 332.030 C847.614 331.950 847.470 332.050 847.373 332.190 C847.145 332.540 846.924 333.770 846.654 335.520 C846.457 336.800 846.600 337.520 846.764 338.020 C847.341 339.790 848.182 340.710 848.420 340.910 C848.539 341.010 848.716 341.030 848.881 340.960 C849.046 340.880 849.209 340.680 849.395 340.370 C849.582 340.060 849.788 339.640 850.000 339.210"/><path d="M851.000 337.620 C851.006 337.930 851.070 338.690 851.300 339.010 C851.855 339.770 852.684 339.920 853.090 340.000 C853.246 340.030 853.393 339.820 853.527 339.580 C853.961 338.810 853.987 337.610 854.000 337.110 C854.009 336.750 853.675 336.500 853.323 336.260 C852.950 336.000 852.284 335.970 851.862 336.020 C851.359 336.080 851.062 337.150 851.040 337.600 C851.053 337.710 851.078 337.790 851.143 337.940 C851.209 338.080 851.314 338.280 851.422 338.480"/><path d="M855.000 335.720 C855.009 335.820 855.544 337.090 856.340 338.680 C856.601 339.210 856.649 339.100 856.854 338.210 C857.059 337.320 857.439 335.640 857.652 334.720 C857.865 333.810 857.899 333.710 857.925 333.570 C857.952 333.420 857.969 333.220 858.000 333.000"/><path d="M860.691 336.600 C860.980 336.590 861.960 336.440 863.196 335.900 C863.583 335.730 863.757 335.580 863.877 335.450 C864.014 335.310 864.016 335.050 863.980 334.810 C863.925 334.450 863.473 334.260 863.104 334.110 C862.478 333.840 861.463 334.100 860.859 334.550 C859.732 335.370 859.499 336.170 859.122 337.720 C858.893 338.670 859.045 339.290 859.108 339.430 C859.239 339.730 860.042 339.850 862.106 339.990 C862.613 340.030 862.782 339.950 862.904 339.870 C862.962 339.820 863.012 339.770 863.083 339.640 C863.154 339.520 863.245 339.340 863.405 339.040"/></svg></span> living in the real world even more.</p>
   </div>
   <div id="peekLayer" aria-hidden="true"></div>
 </div>
@@ -896,11 +907,11 @@ html.mobile #s2Copy.opt-final{margin-left:0}
      film's first frame, then the film plays. Close, Escape or a click beside it shrinks it back into the still. -->
 <div id="videoModal" hidden role="dialog" aria-modal="true" aria-label="The Perks of Being a Wallflower — Tunnel Car Scene">
   <div id="videoBackdrop"></div>
+  <button type="button" id="videoClose" aria-label="Close the video"><svg width="18" height="18" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 L12 12 M12 2 L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
   <div id="videoBox">
     <img id="videoFilmStill" src="./site/assets/perks-still.jpg" alt="">
     <img id="videoCard" src="./site/assets/perks-still.jpg" alt="">
     <iframe id="videoFilm" title="The Perks of Being a Wallflower — Tunnel Car Scene" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="border:0"></iframe>
-    <button type="button" id="videoClose" aria-label="Close the video"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2 L12 12 M12 2 L2 12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
   </div>
 </div>
 <aside id="admin" aria-label="Interaction admin" hidden>
@@ -1195,16 +1206,16 @@ const PHONE_HEADER_CLEAR = 16;    // least space between the header and the head
 let phoneCentre = {w: 0, h: 0};
 const navOrigin = el => { const cs = getComputedStyle(el); return `${NAV_ANCHOR.x - parseFloat(cs.left)}px ${NAV_ANCHOR.y - parseFloat(cs.top)}px`; };
 const PHONE_GAP = {
-  s2: 233,         // hero copy bottom (501) to "When did tech get so exhausting?" (734)
-  s3: 229,         // section 2 bottom (869) to "Some things I built..." (1098)
-  s3b: 9,          // between the two section 3 lines (1136 to 1145)
-  carousel: 52,    // section 3 bottom (1183) to the carousel box (1235; Kerin's device at 1269)
-  journal: 184,    // carousel caption bottom (1548) to the journal copy (1732)
-  jCards: 20,      // journal copy to the Primavera card, and between the journal cards
-  s5: 171,         // journal bottom (2308) to "When so much of our lives..." (2479)
-  waitlist: 170,   // video bottom (2745) to the waitlist field (2915)
-  join: 10,        // field bottom (2982) to "Join our waitlist" (2992)
-  footer: 108,     // "Join our waitlist" bottom (3005) to the footer paper (3113)
+  s2: 100,         // hero copy bottom to section 2
+  s3: 110,         // section 2 bottom to section 3
+  s3b: 8,          // between the two section 3 lines
+  carousel: 44,    // section 3 bottom to carousel
+  journal: 90,     // carousel caption bottom to journal copy
+  jCards: 20,      // between journal cards
+  s5: 90,          // journal bottom to "What’s Next"
+  waitlist: 80,    // video bottom to contact form
+  join: 10,        // field bottom to "Drop your email"
+  footer: 60,      // footer
 };
 // Stacks the sections down the screen in page order and returns the page height.
 // Sizes and positions come from the skeleton at 402 wide; the hero and the media scale with the screen width.
@@ -1262,7 +1273,7 @@ function mobileLayout(W){
   copy($("#jCopy"), 253, G.jCards, -2.5);
   // Primavera, then the hands card, then "Women in Computing", jCards apart. Each card box is tight around its photos
   // and title, and each keeps the photo scale it had in the skeleton (.6921 and .9063; the new card uses the hands scale)
-  const jStack = [["#jPrim", .6921], ["#jHands", .9063], ["#jWomen", .9063]];
+  const jStack = [["#jHands", .9063], ["#jWomen", .9063], ["#jPrim", .6921]];
   jStack.forEach(([sel, s], i) => {
     const el = $(sel);
     mset(el, {left: px((W - el.offsetWidth * s) / 2), top: px(y), scale: s});
@@ -1270,7 +1281,7 @@ function mobileLayout(W){
   });
   mset($("#favorites"), {left: px(18), top: px(y), width: px(W - 36)}); y += $("#favorites").offsetHeight + G.s5;
   // video: copy then the still, edge to edge with an 18px margin
-  copy($("#s5Copy"), 262, 0);
+  copy($("#s5Copy"), 280, 24);
   const vw = W - 36.4;
   mset($("#video"), {left: px(18.2), top: px(y), width: px(vw), height: px(vw * 1108 / 1942)}); y += vw * 1108 / 1942 + G.waitlist;
   // waitlist: the desktop field at 372 / 631
@@ -1542,6 +1553,7 @@ function toggleSuitcase(){
     el.style.transform = packed ? "" : el.dataset.homeTransform;
   });
   $("#suitcaseToggle").textContent = packed ? "✦ Scatter suitcase" : "✦ Pack suitcase";
+  if (M) layout();
 }
 function toggleBasket(){
   const packed = scStage.classList.toggle("b-packed");
@@ -1552,6 +1564,7 @@ function toggleBasket(){
     el.style.transform = packed ? "" : el.dataset.homeTransform;
   });
   $("#basketToggle").textContent = packed ? "✦ Scatter snacks" : "✦ Pack snacks";
+  if (M) layout();
 }
 $("#suitcaseWrap").addEventListener("click", toggleSuitcase);
 $("#suitcaseToggle").addEventListener("click", toggleSuitcase);
@@ -2555,8 +2568,9 @@ function buildCarousel(){
     o += w;
   }
   car.L = o;
-  const k = car.items.find(i => i.kerin);
-  car.s0 = k.o + k.w / 2 - CENTER_X;
+  const k = car.items.find(i => i.idx === 0) || car.items[0];
+  const cx = M ? ($("#stage")?.offsetWidth || 390) / 2 : CENTER_X;
+  car.s0 = k ? k.o + k.w / 2 - cx : 0;
   car.s = car.s0;
   placeHighlights();
   stepCarousel(0);
@@ -2570,8 +2584,15 @@ function placeHighlights(){
     for (const p of it.hlMarks) p.style.scale = k === 1 ? "" : k;
   }
 }
+let carInView = false;
+if (typeof IntersectionObserver !== "undefined") {
+  const carObserver = new IntersectionObserver(([entry]) => { carInView = entry.isIntersecting; }, {threshold: 0.05});
+  const carEl = $("#carousel");
+  if (carEl) carObserver.observe(carEl);
+} else { carInView = true; }
 const smooth = (a, b, x) => { const t = clamp((x - a) / Math.max(b - a, 1e-6), 0, 1); return t * t * (3 - 2 * t); };
 function stepCarousel(dt){
+  if (!carInView && dt > 0) return;
   const c = cfg.i7, target = c.enabled ? c.speed * (car.hover ? c.hoverSpeed / 100 : 1) : 0;
   car.v += (target - car.v) * (1 - Math.exp(-dt * 1000 / Math.max(c.easeMs, 1)));
   if (car.drag){

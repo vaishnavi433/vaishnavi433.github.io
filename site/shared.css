@@ -112,7 +112,7 @@ body.admin-open #adminToggle{right:calc(var(--admin-w) + 14px)}
   color:var(--foot-ink);text-transform:capitalize;white-space:nowrap}
 .foot-links-m div{display:flex;flex-direction:column;gap:6px}
 .foot-links-m p{margin:0}
-.foot-small-m{position:absolute;left:191.5px;top:383px;transform:translateX(-50%);margin:0;font-size:13px;line-height:1.2;color:var(--foot-small);text-align:center;white-space:nowrap;--dw-k:1.3}
+.foot-small-m{position:absolute;left:191.5px;top:383px;transform:translateX(-50%);margin:0;font-size:11.5px;line-height:1.35;color:var(--foot-small);text-align:center;white-space:normal;width:330px;--dw-k:1.1}
 .foot-small-m .dw-svg{width:calc(var(--dw-w) * var(--dw-k,1)) !important;height:auto !important}   /* the "love" doodle grows with the text */
 html.mobile #footer{display:none}
 html.mobile #footerM{display:block}
