@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="./site/shared.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&family=Reenie+Beanie&display=swap">
 <style>
 
 /* ---------- site stage: Figma frame 3166:1667 at 1440 wide, scaled to fit ---------- */
@@ -333,7 +333,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
 
   .chap-eye{position:absolute;font-family:var(--areal-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#857C6D;margin:0;pointer-events:none;white-space:nowrap}
   .chap-eye.center{left:50%;transform:translateX(-50%);text-align:center}
-  #navIdx{position:absolute;left:955px;top:44px;display:flex;gap:18px;align-items:center;font-family:var(--areal-mono);font-size:11.5px;letter-spacing:.04em;color:#857C6D;pointer-events:auto}
+  #navIdx{position:absolute;left:880px;top:44px;display:flex;gap:18px;align-items:center;font-family:var(--areal-mono);font-size:11.5px;letter-spacing:.04em;color:#857C6D;pointer-events:auto}
   #navIdx a{color:inherit;text-decoration:none;transition:color 180ms ease}
   #navIdx a:hover{color:var(--ink)}
   html.mobile #navIdx, html.mobile .chap-eye{display:none}
@@ -504,6 +504,95 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   html.mobile .vinyl-audio-bar{max-width:300px;padding:6px 10px}
   html.mobile .vinyl-track-title{font-size:15px}
 
+  /* ---------- about me: bullet-journal / scrapbook page ---------- */
+  #aboutMe{position:absolute;left:150px;top:5270px;width:1140px;z-index:2;color:#2E261D}
+  .ab-eyebrow{font-family:var(--areal-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#857C6D;margin:0 0 14px;text-align:center}
+  .ab-sheet{position:relative;background-color:#FBF7EE;background-image:radial-gradient(rgba(148,133,110,.36) 1.25px,transparent 1.25px);background-size:20px 20px;border:1px solid rgba(110,94,72,.2);border-radius:14px;padding:48px 54px 46px;box-sizing:border-box;box-shadow:0 22px 54px rgba(55,46,33,.13),0 2px 8px rgba(55,46,33,.06);overflow:visible}
+  /* Washi tape corners */
+  .ab-tape{position:absolute;width:108px;height:28px;background:rgba(130,185,168,.38);border-left:2px dashed rgba(255,255,255,.55);border-right:2px dashed rgba(255,255,255,.55);box-shadow:0 2px 6px rgba(55,46,33,.08);pointer-events:none;z-index:3}
+  .ab-tape.tl{top:-12px;left:34px;transform:rotate(-8deg);background:rgba(217,138,146,.34)}
+  .ab-tape.tr{top:-11px;right:38px;transform:rotate(7deg);background:rgba(122,182,167,.38)}
+  .ab-tape.bl{bottom:-11px;left:48px;transform:rotate(5deg);background:rgba(229,193,108,.36);width:94px}
+  /* Corner stickers */
+  .ab-sticker{position:absolute;pointer-events:none;filter:drop-shadow(0 5px 10px rgba(55,46,33,.16));z-index:4}
+  /* Title row: ABOUT ME page + *compulsory* */
+  .ab-head{position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:26px}
+  .ab-title-row{display:flex;align-items:baseline;justify-content:center;gap:16px;flex-wrap:wrap}
+  .ab-title-caps{font-family:"Patrick Hand",cursive;font-size:58px;line-height:.95;letter-spacing:.08em;color:transparent;-webkit-text-stroke:1.7px #5F5447;background:repeating-linear-gradient(90deg,rgba(95,84,71,.28) 0 2px,transparent 2px 6px);-webkit-background-clip:text;background-clip:text;margin:0;text-transform:uppercase}
+  .ab-title-script{font-family:"Caveat",cursive;font-weight:700;font-size:66px;line-height:.85;color:#629E8F;transform:rotate(-3deg);display:inline-block;margin:0;text-shadow:1px 2px 0 rgba(98,158,143,.14)}
+  .ab-compulsory{font-family:"Caveat",cursive;font-weight:700;font-size:21px;color:#6BA597;margin:-2px 0 0 -170px;transform:rotate(-4deg)}
+  .ab-doodle-hearts{position:absolute;inset:-8px 20px auto;display:flex;justify-content:space-between;pointer-events:none;font-size:15px;opacity:.75}
+  .ab-h-coral{color:#B85566}.ab-h-mint{color:#6BA597}
+  /* Row 1: Photo cutout slot + Dotted PROFILE box */
+  .ab-top-grid{display:grid;grid-template-columns:280px 1fr;gap:32px;align-items:center;margin-bottom:28px}
+  .ab-photo-slot{position:relative;background:#FFFDF8;border:2px dashed #B85566;border-radius:16px;padding:18px 18px 20px;transform:rotate(-3.5deg);box-shadow:0 12px 28px rgba(55,46,33,.12);display:flex;flex-direction:column;align-items:center;text-align:center;min-height:210px;justify-content:center;transition:transform 220ms ease}
+  .ab-photo-slot:hover{transform:rotate(-1deg) scale(1.015)}
+  .ab-photo-inner{width:100%;min-height:146px;border-radius:10px;background:repeating-linear-gradient(-45deg,rgba(184,85,102,.04) 0 10px,rgba(98,158,143,.05) 10px 20px);border:1.5px solid rgba(55,46,33,.12);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;gap:6px}
+  .ab-photo-emoji{font-size:28px;line-height:1}
+  .ab-photo-label{font-family:"Caveat",cursive;font-weight:700;font-size:22px;color:#2E261D;margin:0;line-height:1.1}
+  .ab-photo-hint{font-family:var(--areal-mono);font-size:10.5px;color:#786E5F;margin:0;line-height:1.35}
+  .ab-photo-edge-note{margin:10px 0 0;font-family:"Reenie Beanie","Caveat",cursive;font-size:19px;color:#5F5447;transform:rotate(-1.5deg)}
+  .ab-point-arrow{position:absolute;right:-26px;top:36%;font-family:"Caveat",cursive;font-weight:700;font-size:24px;color:#B85566;transform:rotate(-8deg);pointer-events:none}
+  .ab-profile-box{position:relative;border:3px dotted #B85566;border-radius:12px;padding:24px 28px 20px;background:rgba(255,253,249,.62)}
+  .ab-profile-tag{position:absolute;top:-15px;left:24px;background:#FBF7EE;padding:0 12px;font-family:"Patrick Hand",cursive;font-size:23px;letter-spacing:.1em;color:#B85566;font-weight:700}
+  .ab-profile-list{display:grid;grid-template-columns:1fr 1fr;gap:8px 22px;margin:0;padding:0;list-style:none}
+  .ab-profile-list li{font-family:"Caveat",cursive;font-size:21px;line-height:1.25;color:#2B231A}
+  .ab-profile-list li b{color:#5A9586;font-weight:700;margin-right:4px}
+  /* Row 2: Lore / Story Journal Cards */
+  .ab-story-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:28px}
+  .ab-note-card{position:relative;background:rgba(255,253,248,.86);border:1px solid rgba(55,46,33,.13);border-radius:10px;padding:18px 18px 16px;box-shadow:0 6px 18px rgba(55,46,33,.06);display:flex;flex-direction:column;gap:8px}
+  .ab-note-card:nth-child(1){transform:rotate(-.6deg)}
+  .ab-note-card:nth-child(2){transform:rotate(.5deg)}
+  .ab-note-card:nth-child(3){transform:rotate(-.4deg)}
+  .ab-note-kicker{font-family:"Caveat",cursive;font-weight:700;font-size:21px;color:#B85566;margin:0;line-height:1.05}
+  .ab-note-copy{font-family:var(--areal);font-size:13.5px;line-height:1.52;color:#3A3024;margin:0}
+  .ab-hi-yellow{background:linear-gradient(180deg,transparent 52%,rgba(248,223,118,.58) 52%);padding:0 2px}
+  .ab-hi-mint{background:linear-gradient(180deg,transparent 56%,rgba(126,189,173,.34) 56%);padding:0 2px}
+  .ab-route-pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:6px}
+  .ab-pill{font-family:"Patrick Hand",cursive;font-size:12.5px;letter-spacing:.03em;padding:2px 8px;border-radius:999px;background:#F3EBDD;border:1px solid rgba(98,158,143,.35);color:#2F4D46}
+  .ab-pill.now{background:#FCECEF;border-color:rgba(184,85,102,.45);color:#983E4E;font-weight:700}
+  /* Row 3: Likes & Dislikes columns (reference layout) */
+  .ab-ld-row{display:grid;grid-template-columns:1fr 1fr 220px;gap:24px;align-items:center;margin-bottom:26px;padding:0 8px}
+  .ab-col-head{font-family:"Caveat",cursive;font-weight:700;font-size:32px;line-height:1;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .ab-col-head.likes{color:#B85566}
+  .ab-col-head.dislikes{color:#629E8F}
+  .ab-bullet-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
+  .ab-bullet-list li{font-family:"Patrick Hand",cursive;font-size:15.5px;letter-spacing:.03em;color:#352C22;line-height:1.28}
+  .ab-bullet-list li::before{content:"◦ ";color:#B85566;font-weight:700}
+  .ab-dislikes .ab-bullet-list li::before{color:#629E8F}
+  .ab-aside-doodle{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}
+  .ab-aside-doodle img{width:110px;height:auto;object-fit:contain;filter:drop-shadow(0 6px 12px rgba(55,46,33,.15));transform:rotate(4deg)}
+  .ab-aside-text{font-family:"Caveat",cursive;font-weight:700;font-size:23px;line-height:1.08;margin:0}
+  .ab-aside-text .c1{color:#B85566}.ab-aside-text .c2{color:#629E8F}.ab-aside-text .c3{color:#785B2B}
+  /* Row 4: FAVS! divider + Comfort Shows + Currently */
+  .ab-favs-div{display:flex;align-items:center;gap:16px;margin:4px 0 4px}
+  .ab-favs-line{flex:1;height:3px;background:repeating-linear-gradient(90deg,#C95A6B 0 12px,rgba(201,90,107,.55) 12px 18px);border-radius:3px}
+  .ab-favs-title{font-family:"Caveat",cursive;font-weight:700;font-size:46px;line-height:.9;color:#629E8F;letter-spacing:.06em;margin:0}
+  .ab-favs-sub{text-align:center;font-family:"Caveat",cursive;font-size:21px;color:#6BA597;margin:0 0 18px}
+  .ab-favs-grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:22px;align-items:start}
+  .ab-favs-col-title{font-family:"Patrick Hand",cursive;font-size:21px;letter-spacing:.06em;color:#B85566;margin:0 0 10px;text-transform:uppercase}
+  .ab-shows-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ab-show-card{background:#FFFDF9;border:1.5px solid rgba(184,85,102,.28);border-radius:10px;padding:9px 11px;box-shadow:0 4px 10px rgba(55,46,33,.06);transition:transform 180ms ease,box-shadow 180ms ease}
+  .ab-show-card:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 8px 18px rgba(55,46,33,.12)}
+  .ab-show-card:nth-child(2n):hover{transform:translateY(-2px) rotate(1deg)}
+  .ab-show-name{font-family:"Caveat",cursive;font-weight:700;font-size:21px;color:#2B2118;margin:0;line-height:1.05}
+  .ab-show-vibe{font-family:var(--areal);font-size:11.5px;color:#786E5F;margin:3px 0 0;line-height:1.3}
+
+  /* Mobile About Me */
+  html.mobile #aboutMe{padding:0 16px;box-sizing:border-box}
+  html.mobile .ab-sheet{padding:30px 18px 28px}
+  html.mobile .ab-title-caps{font-size:38px}
+  html.mobile .ab-title-script{font-size:44px}
+  html.mobile .ab-compulsory{margin:-2px 0 0 -70px;font-size:18px}
+  html.mobile .ab-top-grid{grid-template-columns:1fr;gap:22px}
+  html.mobile .ab-point-arrow{display:none}
+  html.mobile .ab-profile-list{grid-template-columns:1fr;gap:6px}
+  html.mobile .ab-story-grid{grid-template-columns:1fr;gap:14px}
+  html.mobile .ab-ld-row{grid-template-columns:1fr;gap:18px;padding:0}
+  html.mobile .ab-favs-grid{grid-template-columns:1fr;gap:18px}
+  html.mobile .ab-shows-grid{grid-template-columns:1fr 1fr}
+  html.mobile .ab-sticker{display:none}
+
 </style>
 </head>
 <body>
@@ -543,7 +632,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   <header id="siteHeader">
   <div id="waveCursor" aria-hidden="true"></div>
   <a id="logo" class="abs" href="#" role="img" aria-label="vaish portfolio home"><img id="logoDog" src="./site/assets/logo-dog.png" alt="vaish portfolio dog sticker logo"></a>
-  <nav id="navIdx" aria-label="Chapters"><a href="#s3a">01 Build</a><a href="#jCopy">02–03 Stories</a><a href="#s5Copy">04 Next</a></nav>
+  <nav id="navIdx" aria-label="Chapters"><a href="#s3a">01 Build</a><a href="#jCopy">02 Stories</a><a href="#aboutMe">03 About</a><a href="#s5Copy">04 Next</a></nav>
   <a id="navPill" class="abs" href="#waitlist"><img src="./site/assets/paper-texture.png" alt="Say hello"></a>
   <p id="navText">Say hello</p>
   <div class="abs nav-circle"><div><img src="./site/assets/paper-texture.png" alt=""></div></div>
@@ -889,6 +978,167 @@ html.mobile #s2Copy.opt-final{margin-left:0}
     </div>
   </section>
 
+  <!-- section 4.7: bullet-journal About Me spread -->
+  <section id="aboutMe" aria-label="About Me — bullet journal spread">
+    <p class="ab-eyebrow">03 / The Personal Side — About Me</p>
+    <div class="ab-sheet">
+      <div class="ab-tape tl" aria-hidden="true"></div>
+      <div class="ab-tape tr" aria-hidden="true"></div>
+      <div class="ab-tape bl" aria-hidden="true"></div>
+      <img class="ab-sticker" style="left:-26px;top:38px;width:54px;transform:rotate(-16deg)" src="./site/assets/stickers/s-23.png" alt="">
+      <img class="ab-sticker" style="right:-24px;top:70px;width:64px;transform:rotate(12deg)" src="./site/assets/stickers/s-07.png" alt="">
+
+      <div class="ab-head">
+        <div class="ab-doodle-hearts" aria-hidden="true">
+          <span><span class="ab-h-coral">♡</span> &nbsp; <span class="ab-h-mint">✦</span></span>
+          <span><span class="ab-h-mint">♡</span> &nbsp; <span class="ab-h-coral">♥</span></span>
+        </div>
+        <div class="ab-title-row">
+          <h2 class="ab-title-caps">ABOUT ME</h2>
+          <span class="ab-title-script">page</span>
+        </div>
+        <p class="ab-compulsory">*compulsory*</p>
+      </div>
+
+      <!-- Top Spread: Photo Cutout Slot + Dotted PROFILE Box -->
+      <div class="ab-top-grid">
+        <div class="ab-photo-slot">
+          <div class="ab-photo-inner" id="aboutPhotoSlot">
+            <span class="ab-photo-emoji" aria-hidden="true">📸</span>
+            <p class="ab-photo-label">photo cutout goes here</p>
+            <p class="ab-photo-hint">send me your pic whenever you’re ready &amp; i’ll place it right here pointing at profile →</p>
+          </div>
+          <p class="ab-photo-edge-note">vaishnavi’s lore ✦</p>
+          <span class="ab-point-arrow" aria-hidden="true">☞</span>
+        </div>
+
+        <div class="ab-profile-box">
+          <span class="ab-profile-tag">••• PROFILE •••••</span>
+          <ul class="ab-profile-list">
+            <li><b>name :</b> Vaishnavi Rathod</li>
+            <li><b>currently :</b> Ahmedabad</li>
+            <li><b>graduated :</b> VIT Vellore · CS ’25</li>
+            <li><b>grew up :</b> Muscat, Kuwait, Dubai, Bahrain &amp; Erbil</li>
+            <li><b>work :</b> AI automation &amp; product systems</li>
+            <li><b>orbit :</b> engineering × product × business</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Middle Spread: Her Story Cards -->
+      <div class="ab-story-grid">
+        <article class="ab-note-card">
+          <p class="ab-note-kicker">01 · places &amp; curiosity</p>
+          <p class="ab-note-copy">i grew up across <span class="ab-hi-yellow">Muscat, Kuwait, Dubai, Bahrain and Erbil</span>, eventually making my way to VIT Vellore, where i graduated with a computer science degree in 2025. moving around probably made me a little too curious about places, people and how differently everyone sees the world.</p>
+          <div class="ab-route-pills" aria-label="Cities lived in">
+            <span class="ab-pill">Muscat</span>
+            <span class="ab-pill">Kuwait</span>
+            <span class="ab-pill">Dubai</span>
+            <span class="ab-pill">Bahrain</span>
+            <span class="ab-pill">Erbil</span>
+            <span class="ab-pill">VIT Vellore</span>
+            <span class="ab-pill now">📍 Ahmedabad</span>
+          </div>
+        </article>
+
+        <article class="ab-note-card">
+          <p class="ab-note-kicker">02 · what i build now</p>
+          <p class="ab-note-copy">these days, i work on <span class="ab-hi-mint">AI automation and product systems</span>. i like taking messy, manual, slightly chaotic processes and figuring out how to make them actually work better. i’ve built workflows, integrations, onboarding systems and internal tools, and usually find myself somewhere between engineering, product and business.</p>
+        </article>
+
+        <article class="ab-note-card">
+          <p class="ab-note-kicker">03 · rabbit holes &amp; right now</p>
+          <p class="ab-note-copy">outside work, i’m interested in <span class="ab-hi-yellow">fashion, design, architecture, interiors, culture, travel and independent businesses</span>. i can go from figuring out how an AI agent works to spending an afternoon down a rabbit hole about a designer, a building or a tiny cafe in a city i’ve never visited.</p>
+          <p class="ab-note-copy">currently in Ahmedabad. usually working on something, planning somewhere to go, or getting distracted by something completely unrelated.</p>
+        </article>
+      </div>
+
+      <!-- Likes & Dislikes Columns + Sticker Doodle -->
+      <div class="ab-ld-row">
+        <div class="ab-likes">
+          <h3 class="ab-col-head likes">likes <span aria-hidden="true">♡</span></h3>
+          <ul class="ab-bullet-list">
+            <li>UNFAMILIAR CITIES &amp; UNPLANNED DETOURS</li>
+            <li>ODDLY SPECIFIC INTERNET RABBIT HOLES</li>
+            <li>GOOD STORIES &amp; TINY CORNER CAFES</li>
+            <li>FASHION, DESIGN &amp; ARCHITECTURE</li>
+            <li>INTERIORS &amp; INDEPENDENT BUSINESSES</li>
+            <li>MAKING CHAOTIC WORKFLOWS CLICK</li>
+          </ul>
+        </div>
+
+        <div class="ab-dislikes">
+          <h3 class="ab-col-head dislikes">dislikes <span aria-hidden="true">💔</span></h3>
+          <ul class="ab-bullet-list">
+            <li>MESSY, MANUAL SPREADSHEETS</li>
+            <li>THINGS THAT SHOULD HAVE BEEN AUTOMATED</li>
+            <li>OVERCOMPLICATED TECH FOR NO REASON</li>
+            <li>RIGID ITINERARIES WITH ZERO DETOURS</li>
+            <li>SOULLESS, COOKIE-CUTTER SPACES</li>
+            <li>GETTING STUCK IN ONE ROUTINE</li>
+          </ul>
+        </div>
+
+        <div class="ab-aside-doodle">
+          <img src="./site/assets/stickers/s-59.png" alt="Floral motif sticker">
+          <p class="ab-aside-text"><span class="c1">and</span> <span class="c2">many</span><br><span class="c3">other</span> <span class="c2">things!</span></p>
+        </div>
+      </div>
+
+      <!-- FAVS! Divider & Comfort Shows -->
+      <div class="ab-favs-div" aria-hidden="true">
+        <span class="ab-favs-line"></span>
+        <h3 class="ab-favs-title">FAVS!</h3>
+        <span class="ab-favs-line"></span>
+      </div>
+      <p class="ab-favs-sub">i have so many more in each category though!</p>
+
+      <div class="ab-favs-grid">
+        <div>
+          <h4 class="ab-favs-col-title">COMFORT SHOWS</h4>
+          <div class="ab-shows-grid">
+            <div class="ab-show-card">
+              <p class="ab-show-name">New Girl</p>
+              <p class="ab-show-vibe">loft chaos &amp; peak comfort</p>
+            </div>
+            <div class="ab-show-card">
+              <p class="ab-show-name">Fleabag</p>
+              <p class="ab-show-vibe">sharp, chaotic &amp; iconic</p>
+            </div>
+            <div class="ab-show-card">
+              <p class="ab-show-name">Derry Girls</p>
+              <p class="ab-show-vibe">90s mayhem &amp; top-tier wit</p>
+            </div>
+            <div class="ab-show-card">
+              <p class="ab-show-name">Sex Education</p>
+              <p class="ab-show-vibe">warm, awkward &amp; heartfelt</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="ab-favs-col-title">CURRENT RABBIT HOLES</h4>
+          <ul class="ab-bullet-list">
+            <li>AI AGENTS &amp; SMART WORKFLOWS</li>
+            <li>FASHION-TECH EXPERIMENTS</li>
+            <li>ARCHITECTURAL DETAILS &amp; INTERIORS</li>
+            <li>INDEPENDENT SHOPS &amp; CAFES</li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="ab-favs-col-title">ALWAYS UP TO</h4>
+          <ul class="ab-bullet-list">
+            <li>WORKING ON SOMETHING NEW</li>
+            <li>PLANNING SOMEWHERE TO GO</li>
+            <li>GETTING DISTRACTED MID-RESEARCH</li>
+            <li>TRADING GOOD STORIES</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- section 5: video -->
   <p class="chap-eye center" style="top:5642px">04 / What’s Next — Currently figuring out</p>
   <p class="copy" id="s5Copy" style="left:717px;top:5672px;width:540px">A fashion-tech project, independent experiments,<br>and whatever rabbit hole comes next.</p>
@@ -916,7 +1166,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
     <div class="crop clip-head" style="left:1094.55px;top:58px;width:22.448px;height:80.172px"><img style="left:-871.43%;top:-26.67%;width:1095.24%;height:146.67%" src="./site/assets/footer-clip-head.png" alt=""></div>
     <img class="abs" style="left:1090px;top:82px;width:10px;height:10px;object-fit:cover" src="./site/assets/footer-clip-patch.png" alt="">
     <div class="foot-links">
-      <div><p><a href="#carousel">01 what i build</a></p><p><a href="#jCopy">02–03 stories &amp; places</a></p><p><a href="#s5Copy">04 what’s next</a></p><p><a href="#waitlist">05 say hello</a></p></div>
+      <div><p><a href="#carousel">01 what i build</a></p><p><a href="#jCopy">02 stories &amp; places</a></p><p><a href="#aboutMe">03 about me</a></p><p><a href="#s5Copy">04 what’s next</a></p><p><a href="#waitlist">05 say hello</a></p></div>
       <div style="width:90px"><p><a href="https://x.com/Papaversomnii" target="_blank" rel="noopener">twitter (x)</a></p><p><a href="https://www.linkedin.com/in/vaishnavi-rathod-2158801ab/" target="_blank" rel="noopener">linkedin</a></p><p><a href="https://substack.com/@papaversomniferumm" target="_blank" rel="noopener">substack</a></p><p><a href="https://github.com" target="_blank" rel="noopener">github</a></p></div>
     </div>
   </div>
@@ -925,7 +1175,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
     <!-- Figma 3482:9858: the paper, the embossed cloud and word, and the clip in one image -->
     <div class="crop" style="left:0;top:0;width:394px;height:537px"><img style="left:0;top:0;width:100%;height:100%" src="./site/assets/footer-mobile.png" alt=""></div>
     <div class="foot-links-m">
-      <div><p><a href="#carousel">01 what i build</a></p><p><a href="#jCopy">02–03 stories &amp; places</a></p><p><a href="#s5Copy">04 what’s next</a></p><p><a href="#waitlist">05 say hello</a></p></div>
+      <div><p><a href="#carousel">01 what i build</a></p><p><a href="#jCopy">02 stories &amp; places</a></p><p><a href="#aboutMe">03 about me</a></p><p><a href="#s5Copy">04 what’s next</a></p><p><a href="#waitlist">05 say hello</a></p></div>
       <div><p><a href="https://x.com/Papaversomnii" target="_blank" rel="noopener">twitter (x)</a></p><p><a href="https://www.linkedin.com/in/vaishnavi-rathod-2158801ab/" target="_blank" rel="noopener">linkedin</a></p><p><a href="https://substack.com/@papaversomniferumm" target="_blank" rel="noopener">substack</a></p><p><a href="https://github.com" target="_blank" rel="noopener">github</a></p></div>
     </div>
   </div>
@@ -1310,6 +1560,7 @@ function mobileLayout(W){
     y += el.offsetHeight * s + (i < jStack.length - 1 ? G.jCards : 64);
   });
   mset($("#favorites"), {left: px(18), top: px(y), width: px(W - 36)}); y += $("#favorites").offsetHeight + G.s5;
+  mset($("#aboutMe"), {left: px(0), top: px(y), width: px(W)}); y += $("#aboutMe").offsetHeight + G.s5;
   // video: copy then the still, edge to edge with an 18px margin
   copy($("#s5Copy"), 280, 24);
   const vw = W - 36.4;
@@ -1729,7 +1980,7 @@ const gapAfter = () => cfg.page.enabled ? cfg.page.afterGap : 0;
 const carouselGap = () => cfg.page.enabled ? cfg.page.carouselGap : 0;
 // the least space above and below the hero line; on a window too short for it, section 2 starts below the first screen
 const heroGap = () => cfg.page.enabled ? cfg.page.heroGap : 40;
-const TIGHT_GAPS = [-140, -130, 0, -1263, -434, -161, -122];
+const TIGHT_GAPS = [-140, -130, 0, -1263, 965, -161, -122];
 const baseGap = i => (TIGHT_GAPS[i] || 0) + (i === CAROUSEL_BREAK ? carouselGap() : i < CAROUSEL_BREAK ? gapBefore() : gapAfter());
 // "Each section fills its own screen": layout() sets fitBreaks, the extra space at every break, so that section 2, the
 // section 3 copy with the carousel, and the journal each sit centred in their own window-tall screen (at least 40px of
