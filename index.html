@@ -448,7 +448,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   .fn-kicker{margin:0 0 1px;font-family:"Caveat",cursive;font-size:14px;letter-spacing:.04em;color:#785B2B;transform:rotate(-1.2deg)}
   .fn-title{margin:0 0 4px;font-family:"Caveat",cursive;font-weight:700;font-size:23px;line-height:1;color:#231A13;transform:rotate(0.6deg)}
   /* Vintage Vinyl Player + Artist Face + Dancing People mode for music keepsakes */
-  #scDrawer.music-mode{width:410px;min-height:auto;padding:12px 14px 16px;background-image:none !important;justify-content:flex-start;position:relative}
+  #scDrawer.music-mode{width:410px;min-height:auto;padding:12px 14px 16px;background-image:none !important;justify-content:flex-start}
   #scDrawer.music-mode .scd-head{display:none}
   #scDrawer.music-mode .scd-ticket-body,#scDrawer.music-mode .tweet-wrap{display:none}
   .vinyl-wrap{display:none;flex-direction:column;align-items:center;width:100%;position:relative}
@@ -500,7 +500,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   html.mobile #scDrawer.placemat-mode{width:100%;padding:14px}
   html.mobile .food-note-card{width:100%;padding:28px 20px;margin-top:140px}
   html.mobile #scDrawer.music-mode{width:100%;max-width:330px}
-  html.mobile .vinyl-stage{width:100%;max-width:300px;margin:80px auto 6px}
+  html.mobile .vinyl-stage{width:100%;max-width:300px;margin:104px auto 8px}
   html.mobile .vinyl-audio-bar{max-width:300px;padding:6px 10px}
   html.mobile .vinyl-track-title{font-size:15px}
 
@@ -862,7 +862,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
             <a id="scdMap" class="fn-map" href="#" target="_blank" rel="noopener" style="display:none"><img class="pin-ico" src="./site/assets/personal/map-pin.png" alt=""> location is here, try it ↗</a>
           </div>
         </div>
-        <div class="vinyl-wrap playing" id="scdVinylWrap">
+        <div class="vinyl-wrap" id="scdVinylWrap">
           <button type="button" class="vinyl-close-btn" id="scdVinylClose" aria-label="Close music player" title="Close">✕</button>
           <div class="vinyl-stage" id="scdVinylStage" title="Click to toggle music playback &amp; dance">
             <img class="vinyl-player-img" src="./site/assets/personal/vinyl-player.png" alt="Vintage vinyl player">
@@ -873,7 +873,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
           </div>
           <div class="vinyl-audio-bar">
             <button type="button" id="scdDanceBtn" class="vinyl-toggle-btn" aria-label="Toggle playback">
-              <span id="scdPlayIcon" class="vinyl-btn-icon">⏸</span> <span id="scdBtnText">Pause</span>
+              <span id="scdPlayIcon" class="vinyl-btn-icon">▶</span> <span id="scdBtnText">Play</span>
             </button>
             <div class="vinyl-track-info">
               <p id="scdTrackTitle" class="vinyl-track-title">Sufjan Stevens — Fourth of July</p>
@@ -883,7 +883,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
               <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.494 17.306c-.215.352-.676.463-1.028.247-2.817-1.722-6.362-2.112-10.539-1.157-.402.093-.804-.158-.896-.56-.092-.403.159-.805.56-.897 4.571-1.045 8.492-.596 11.656 1.339.352.215.463.676.247 1.028zm1.467-3.262c-.27.44-.846.578-1.287.308-3.225-1.982-8.142-2.557-11.958-1.399-.498.151-1.03-.134-1.181-.632-.152-.499.134-1.031.632-1.181 4.368-1.326 9.776-.682 13.486 1.617.441.27.579.847.308 1.287zm.126-3.41c-3.868-2.296-10.248-2.508-13.941-1.387-.593.18-1.222-.16-1.402-.753-.18-.593.16-1.222.753-1.402 4.24-1.287 11.278-1.043 15.733 1.602.533.317.708 1.01.392 1.543-.316.533-1.009.708-1.535.397z"/></svg>
             </a>
           </div>
-          <audio id="scdAudio" preload="auto" loop></audio>
+          <audio id="scdAudio" preload="auto" loop src="./site/assets/music/sufjan.m4a"></audio>
         </div>
       </div>
     </div>
