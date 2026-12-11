@@ -272,15 +272,20 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   #projModal{position:fixed;inset:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(36,28,20,.52);backdrop-filter:blur(6px);opacity:0;transition:opacity 220ms ease}
   #projModal[hidden]{display:none}
   #projModal.open{opacity:1}
-  .pm-card{position:relative;width:100%;max-width:720px;max-height:86vh;overflow-y:auto;background:#FEF7EE;border:1px solid rgba(55,46,33,.14);border-radius:22px;padding:30px 34px 26px;box-shadow:0 24px 60px rgba(24,18,12,.28);transform:translateY(14px) scale(.97);transition:transform 260ms cubic-bezier(.22,1.15,.36,1);box-sizing:border-box}
+  .pm-card{position:relative;width:100%;max-width:780px;max-height:86vh;overflow-y:auto;background:#FEF7EE;border:1px solid rgba(55,46,33,.14);border-radius:22px;padding:30px 34px 26px;box-shadow:0 24px 60px rgba(24,18,12,.28);transform:translateY(14px) scale(.97);transition:transform 260ms cubic-bezier(.22,1.15,.36,1);box-sizing:border-box}
   #projModal.open .pm-card{transform:translateY(0) scale(1)}
   .pm-close{position:sticky;float:right;top:0;right:0;width:32px;height:32px;border-radius:50%;border:1px solid rgba(55,46,33,.2);background:rgba(254,247,238,.92);color:var(--ink);font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 150ms ease;z-index:2}
   .pm-close:hover{background:#EFE5D6}
   .pm-top{display:flex;align-items:center;gap:18px;margin-bottom:14px;padding-right:36px}
   .pm-sticker{width:84px;height:84px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 6px 14px rgba(55,46,33,.18));transform:rotate(-4deg)}
   .pm-num{font-family:var(--areal-mono);font-size:12px;letter-spacing:.08em;color:#857C6D;margin:0 0 4px}
-  .pm-title{font-family:var(--nib);font-weight:600;font-size:32px;line-height:1.05;color:var(--ink);margin:0 0 6px}
-  .pm-tag{font-family:var(--areal);font-style:italic;font-size:15.5px;line-height:1.35;color:#785B2B;margin:0}
+  .pm-title{font-family:var(--nib);font-weight:600;font-size:30px;line-height:1.08;color:var(--ink);margin:0 0 6px}
+  .pm-tag{font-family:var(--areal);font-style:italic;font-size:15px;line-height:1.35;color:#785B2B;margin:0}
+  .pm-intro{font-family:var(--areal);font-size:14.5px;line-height:1.55;color:#3D3022;margin:0 0 12px}
+  .pm-metrics{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+  .pm-mchip{background:#FFFDF9;border:1px solid rgba(55,46,33,.16);border-radius:10px;padding:7px 11px;min-width:112px}
+  .pm-mchip b{display:block;font-family:var(--nib);font-size:16px;color:#231A13;line-height:1.15}
+  .pm-mchip span{display:block;font-family:var(--areal-mono);font-size:10px;color:#5A4C38;margin-top:2px;line-height:1.25}
   .pm-stack{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px}
   .pm-pill{font-family:var(--areal-mono);font-size:11px;color:#5A4C38;background:rgba(199,181,156,.26);border-radius:999px;padding:4px 10px}
   .pm-outcome{background:rgba(199,181,156,.22);border-left:3px solid #785B2B;border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 18px}
@@ -621,43 +626,31 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   html.mobile .hero-pills span{font-size:10px;padding:2px 8px}
   html.mobile .hero-cta{font-size:11px;padding:5px 11px}
 
-  /* Open Visual Case Study Notebook (#workGrid) */
+  /* Compact Scannable Case Study Cards (#workGrid — full 7-part dossiers open in #projModal) */
   #workGrid{position:absolute;left:140px;top:1845px;width:1160px;z-index:2;color:#2B2118}
-  .wd-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:20px;padding:10px 16px;background:#F7EFE2;border:1px solid rgba(55,46,33,.16);border-radius:14px}
-  .wd-bar-label{font-family:var(--areal-mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:#5A4C38;margin:0}
-  .wd-tabs{display:flex;flex-wrap:wrap;gap:6px}
-  .wd-tab{font-family:var(--areal-mono);font-size:11px;color:#4B3E31;background:#FFFDF9;border:1px solid rgba(55,46,33,.2);border-radius:999px;padding:5px 12px;cursor:pointer;transition:background 150ms ease,color 150ms ease}
-  .wd-tab:hover{background:#EFE3D0}
-  .wd-tab[aria-pressed="true"]{background:#2B2118;color:#FFFDF9;border-color:#2B2118}
-  .wd-spreads{display:flex;flex-direction:column;gap:26px}
-  .wd-sheet{position:relative;background-color:#FCF7EE;background-image:radial-gradient(rgba(148,133,110,.26) 1px,transparent 1px);background-size:18px 18px;border:1px solid rgba(55,46,33,.18);border-radius:18px;padding:26px 28px 24px;box-sizing:border-box;box-shadow:0 12px 32px rgba(55,46,33,.08)}
-  .wd-sheet[hidden]{display:none}
-  .wd-tape{position:absolute;top:-9px;left:28px;width:78px;height:20px;background:rgba(217,138,146,.32);transform:rotate(-4deg);border-left:1.5px dashed rgba(255,255,255,.6);border-right:1.5px dashed rgba(255,255,255,.6);pointer-events:none}
-  .wd-sheet:nth-child(2n) .wd-tape{left:auto;right:34px;transform:rotate(4deg);background:rgba(122,182,167,.34)}
-  .wd-sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;padding-bottom:16px;border-bottom:1.5px dashed rgba(55,46,33,.18);margin-bottom:18px}
-  .wd-head-left{flex:1 1 520px;min-width:0}
-  .wd-meta-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
-  .wd-num{font-family:var(--areal-mono);font-size:11.5px;font-weight:600;color:#6E5124;letter-spacing:.06em;text-transform:uppercase}
+  .wg-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+  .wg-heading{font-family:var(--nib);font-weight:600;font-size:26px;color:#231A13;margin:0}
+  .wg-sub{font-family:var(--areal);font-size:13.5px;color:#5A4C38;margin:0}
+  .wg-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .wg-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;width:100%;min-width:0;max-width:100%;text-align:left;background-color:#FCF7EE;background-image:radial-gradient(rgba(148,133,110,.22) 1px,transparent 1px);background-size:18px 18px;border:1px solid rgba(55,46,33,.18);border-radius:16px;padding:20px 22px 18px;box-sizing:border-box;box-shadow:0 8px 22px rgba(55,46,33,.06);cursor:pointer;color:inherit;font:inherit;transition:transform 170ms ease,box-shadow 170ms ease,border-color 170ms ease}
+  .wg-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(55,46,33,.11);border-color:rgba(120,91,43,.45)}
+  .wg-card:focus-visible{outline:2px solid #2B2118;outline-offset:3px}
+  .wg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .wg-num{font-family:var(--areal-mono);font-size:11px;font-weight:600;color:#6E5124;letter-spacing:.06em;text-transform:uppercase}
   .wg-status{font-family:var(--areal-mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid rgba(55,46,33,.22);background:#F3EBD9;color:#4B3E31;white-space:nowrap}
   .wg-status.prod{background:#E6F4EC;border-color:rgba(32,94,57,.32);color:#1B5231}
   .wg-status.review{background:#FDF2DC;border-color:rgba(165,105,18,.38);color:#754A09}
   .wg-status.progress{background:#EFEAF8;border-color:rgba(104,76,160,.3);color:#4D347A}
-  .wd-title{font-family:var(--nib);font-weight:600;font-size:28px;line-height:1.12;color:#231A13;margin:0 0 6px}
-  .wd-intro{font-family:var(--areal);font-size:15px;line-height:1.5;color:#3D3022;margin:0}
-  .wd-metrics{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;flex:0 1 420px;align-items:flex-start}
-  .wd-mchip{background:#FFFDF9;border:1px solid rgba(55,46,33,.16);border-radius:10px;padding:7px 11px;min-width:110px}
-  .wd-mchip b{display:block;font-family:var(--nib);font-size:17px;color:#231A13;line-height:1.15}
-  .wd-mchip span{display:block;font-family:var(--areal-mono);font-size:10px;color:#5A4C38;margin-top:2px;line-height:1.25}
-  .wd-body{display:grid;grid-template-columns:1fr 1.06fr;gap:22px;align-items:start}
-  .wd-col{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .wd-blk{background:rgba(255,253,249,.76);border:1px solid rgba(55,46,33,.12);border-radius:12px;padding:13px 15px}
-  .wd-blk-h{font-family:var(--areal-mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#6E5124;margin:0 0 6px}
-  .wd-blk-p{font-family:var(--areal);font-size:13.5px;line-height:1.52;color:#372E21;margin:0;white-space:pre-line}
-  .wd-list{margin:4px 0 0;padding-left:18px;font-family:var(--areal);font-size:13.5px;line-height:1.48;color:#372E21}
-  .wd-list li+li{margin-top:4px}
-  .wd-visual{background:#FFFDF9;border:1px solid rgba(55,46,33,.16);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+  .wg-title{font-family:var(--nib);font-weight:600;font-size:21px;line-height:1.18;color:#231A13;margin:0 0 6px}
+  .wg-metric-line{font-family:var(--areal-mono);font-size:11.5px;color:#6E5124;margin:0 0 8px;line-height:1.35}
+  .wg-summary{font-family:var(--areal);font-size:13.5px;line-height:1.48;color:#3D3022;margin:0}
+  .wg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px dashed rgba(55,46,33,.16)}
+  .wg-tags{display:flex;flex-wrap:wrap;gap:5px;flex:1 1 auto;min-width:0}
+  .wg-tag{font-family:var(--areal-mono);font-size:10px;color:#4B3E31;background:#F3EBD9;border-radius:999px;padding:3px 8px}
+  .wg-cta{font-family:var(--areal-mono);font-size:11px;font-weight:600;color:#2B2118;white-space:nowrap}
+  .wd-visual{background:#FFFDF9;border:1px solid rgba(55,46,33,.16);border-radius:14px;padding:14px 15px;display:flex;flex-direction:column;gap:10px;margin:0 0 18px}
   .wd-visual-top{display:flex;align-items:center;gap:12px}
-  .wd-visual-sticker{width:56px;height:56px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(55,46,33,.14))}
+  .wd-visual-sticker{width:52px;height:52px;object-fit:contain;flex:0 0 auto;filter:drop-shadow(0 4px 10px rgba(55,46,33,.14))}
   .wd-visual-cap{font-family:"Caveat",cursive;font-size:17px;font-weight:700;color:#6E5124;margin:0;line-height:1.15}
   .wd-visual-sub{font-family:var(--areal-mono);font-size:10px;color:#6B6153;margin:2px 0 0}
   .wd-schem{background:#FAF4E8;border:1px dashed rgba(55,46,33,.24);border-radius:10px;padding:11px 12px;font-family:var(--areal-mono);font-size:11px;color:#372E21}
@@ -666,36 +659,32 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   .wd-schem-pill{font-size:9.5px;padding:2px 7px;border-radius:999px;background:#EAE0CE;color:#372E21;white-space:nowrap}
   .wd-schem-pill.ok{background:#DFF1E6;color:#1B5231}
   .wd-schem-pill.warn{background:#FCE5D2;color:#7C3812}
-  .wd-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(55,46,33,.16)}
-  .wd-tags{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 auto;min-width:0}
-  .wd-tag{font-family:var(--areal-mono);font-size:10.5px;color:#4B3E31;background:#F3EBD9;border-radius:999px;padding:3px 9px}
-  .wd-open-modal{font-family:var(--areal-mono);font-size:11px;color:#2B2118;background:#FFFDF9;border:1px solid rgba(55,46,33,.26);border-radius:999px;padding:5px 12px;cursor:pointer;flex:0 0 auto}
-  .wd-open-modal:hover{background:#EFE3D0}
 
   /* Secondary Section: Other Things I've Built (6 specific tools) */
-  #otherToolsSection{margin-top:38px;background:#FAF3E7;border:1px solid rgba(55,46,33,.16);border-radius:18px;padding:24px 26px 26px;box-sizing:border-box}
-  .ot-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-  .ot-title{font-family:var(--nib);font-weight:600;font-size:25px;color:#231A13;margin:0}
-  .ot-sub{font-family:var(--areal);font-size:13.5px;color:#5A4C38;margin:0}
-  .ot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-  .ot-card{background:#FFFDF9;border:1px solid rgba(55,46,33,.14);border-radius:12px;padding:14px 16px;box-shadow:0 4px 12px rgba(55,46,33,.04);display:flex;flex-direction:column;gap:6px}
-  .ot-card-h{font-family:var(--nib);font-weight:600;font-size:16.5px;color:#231A13;margin:0}
+  #otherToolsSection{margin-top:28px;background:#FAF3E7;border:1px solid rgba(55,46,33,.16);border-radius:18px;padding:20px 24px 22px;box-sizing:border-box}
+  .ot-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+  .ot-title{font-family:var(--nib);font-weight:600;font-size:23px;color:#231A13;margin:0}
+  .ot-sub{font-family:var(--areal);font-size:13px;color:#5A4C38;margin:0}
+  .ot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .ot-card{background:#FFFDF9;border:1px solid rgba(55,46,33,.14);border-radius:12px;padding:13px 15px;box-shadow:0 4px 12px rgba(55,46,33,.04);display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
+  .ot-card-h{font-family:var(--nib);font-weight:600;font-size:16px;color:#231A13;margin:0}
   .ot-card-tag{font-family:var(--areal-mono);font-size:10px;color:#6E5124;text-transform:uppercase;letter-spacing:.04em;margin:0}
-  .ot-card-p{font-family:var(--areal);font-size:12.8px;line-height:1.48;color:#3D3022;margin:0}
+  .ot-card-p{font-family:var(--areal);font-size:12.5px;line-height:1.45;color:#3D3022;margin:0}
 
   /* Clear Boundary Band -> Part II: Personal & Travel */
-  #personalWing{margin-top:42px;padding:18px 24px;border-top:2px dashed rgba(55,46,33,.24);border-bottom:2px dashed rgba(55,46,33,.24);background:linear-gradient(90deg,rgba(250,243,231,.65),rgba(255,253,249,.9),rgba(250,243,231,.65));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:12px}
+  #personalWing{margin-top:32px;padding:18px 24px;border-top:2px dashed rgba(55,46,33,.24);border-bottom:2px dashed rgba(55,46,33,.24);background:linear-gradient(90deg,rgba(250,243,231,.65),rgba(255,253,249,.9),rgba(250,243,231,.65));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:12px;box-sizing:border-box}
   .pw-eyebrow{font-family:var(--areal-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6E5124;margin:0 0 3px}
   .pw-title{font-family:var(--nib);font-weight:600;font-size:22px;color:#231A13;margin:0}
   .pw-note{font-family:var(--areal);font-size:13px;color:#4B3E31;margin:0;max-width:520px}
 
   html.mobile #workGrid{padding:0 16px;box-sizing:border-box;width:100%;max-width:100%}
-  html.mobile .wd-sheet{padding:20px 16px 18px}
-  html.mobile .wd-title{font-size:22px}
-  html.mobile .wd-metrics{justify-content:flex-start}
-  html.mobile .wd-body{grid-template-columns:minmax(0,1fr);gap:14px}
-  html.mobile #otherToolsSection{padding:18px 16px}
-  html.mobile .ot-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  html.mobile .wg-heading{font-size:22px}
+  html.mobile .wg-cards{grid-template-columns:minmax(0,1fr);gap:14px}
+  html.mobile .wg-card{padding:16px 15px 14px;overflow:hidden}
+  html.mobile .wg-title{font-size:18.5px}
+  html.mobile .wd-schem-row{flex-wrap:wrap}
+  html.mobile #otherToolsSection{padding:18px 15px}
+  html.mobile .ot-grid{grid-template-columns:minmax(0,1fr);gap:10px}
   html.mobile #personalWing{padding:16px}
 
   /* Currently Exploring mini-notebook above video */
@@ -712,7 +701,7 @@ html.mobile #s2Copy.opt-final{margin-left:0}
 
   /* Project Modal: Status Badge + System Architecture Diagram */
   .pm-status-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 6px}
-  .pm-arch{background:#F7EFE2;border:1px solid rgba(55,46,33,.15);border-radius:14px;padding:14px 16px;margin:0}
+  .pm-arch{background:#F7EFE2;border:1px solid rgba(55,46,33,.15);border-radius:14px;padding:14px 16px;margin:0 0 18px}
   .pm-arch-h{font-family:var(--areal-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#6E5124;margin:0 0 10px}
   .pm-arch-pipe{display:flex;align-items:stretch;gap:6px;flex-wrap:wrap}
   .pm-arch-node{flex:1 1 110px;background:#FFFDF9;border:1px solid rgba(55,46,33,.16);border-radius:10px;padding:9px 10px;box-sizing:border-box}
@@ -759,7 +748,8 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   @media (prefers-reduced-motion: reduce){
     *{scroll-behavior:auto !important}
     #logo:hover img,#suitcaseWrap,#basketWrap,.tv-grain,.vinyl-wrap.playing .vinyl-artist-face,.vinyl-wrap.playing .vinyl-dancers-img,#waitlist.shake #ctaPill{animation:none !important}
-    .hero-cta,.wd-tab,.cd-chip,.ab-photo-slot,.ab-show-card,.jcard img,.jcard.jreveal{transition:none !important}
+    .hero-cta,.wg-card,.cd-chip,.ab-photo-slot,.ab-show-card,.jcard img,.jcard.jreveal{transition:none !important}
+    .wg-card:hover{transform:none}
   }
   @media print{
     body>*:not(#resumeModal){display:none !important}
@@ -1367,20 +1357,32 @@ html.mobile #s2Copy.opt-final{margin-left:0}
       </div>
     </div>
     <div id="pmStack" class="pm-stack"></div>
+    <p id="pmIntro" class="pm-intro"></p>
+    <div id="pmMetrics" class="pm-metrics"></div>
+    <div id="pmSections" class="pm-sections"></div>
+    <div id="pmArch" class="pm-arch" style="display:none">
+      <p class="pm-arch-h">4 · System Architecture &amp; Failure Handling</p>
+      <div id="pmArchBody"></div>
+    </div>
+    <div id="pmSchem" class="wd-visual" style="display:none">
+      <div class="wd-visual-top">
+        <img id="pmSchemImg" class="wd-visual-sticker" src="" alt="">
+        <div>
+          <p id="pmSchemCap" class="wd-visual-cap"></p>
+          <p id="pmSchemSub" class="wd-visual-sub"></p>
+        </div>
+      </div>
+      <div id="pmSchemRows" class="wd-schem"></div>
+    </div>
+    <div id="pmDesign" class="pm-design">
+      <h4 class="pm-design-h">6 · Technical Decisions &amp; Edge Cases</h4>
+      <p id="pmDesignP" class="pm-design-p"></p>
+      <div id="pmFlow" class="pm-flow" style="display:none"></div>
+    </div>
     <div id="pmOutcome" class="pm-outcome">
       <p id="pmOutcomeK" class="pm-outcome-k"></p>
       <h4 id="pmOutcomeH" class="pm-outcome-h"></h4>
       <p id="pmOutcomeP" class="pm-outcome-p"></p>
-    </div>
-    <div id="pmArch" class="pm-arch" style="display:none">
-      <p class="pm-arch-h">System Architecture &amp; Failure Handling</p>
-      <div id="pmArchBody"></div>
-    </div>
-    <div id="pmSections" class="pm-sections"></div>
-    <div id="pmDesign" class="pm-design">
-      <h4 class="pm-design-h">Technical Decisions &amp; Edge Cases</h4>
-      <p id="pmDesignP" class="pm-design-p"></p>
-      <div id="pmFlow" class="pm-flow" style="display:none"></div>
     </div>
     <div id="pmToolsGrid" class="pm-tools-grid" style="display:none"></div>
     <div class="pm-nav">
@@ -3271,7 +3273,6 @@ const OTHER_TOOLS = [
 const CAR_MID_Y = 136, CENTER_X = 711.5;   // device centre line and where first device starts
 const car = {items: [], L: 0, s: 0, s0: 0, v: 0, hover: false, seek: null, drag: null};
 let pmIdx = 0;
-let activeWorkFilter = "all";
 
 function renderArchHtml(arch){
   if (!arch || !arch.nodes) return "";
@@ -3285,73 +3286,31 @@ function renderArchHtml(arch){
 function renderWorkGrid(){
   const host = $("#workGrid");
   if (!host) return;
-  const tabsHtml = `<div class="wd-bar">
-    <p class="wd-bar-label">Featured Case Studies (01–04) — Open Engineering Notebook</p>
-    <div class="wd-tabs" role="group" aria-label="Filter case studies">
-      <button type="button" class="wd-tab" data-filter="all" aria-pressed="${activeWorkFilter === "all"}">All 4 Systems</button>
-      ${CAROUSEL_ITEMS.map((p, idx) => `<button type="button" class="wd-tab" data-filter="${idx}" aria-pressed="${activeWorkFilter === String(idx)}">${p.num} · ${p.tagline}</button>`).join("")}
+  const headHtml = `<div class="wg-head">
+    <div>
+      <h2 class="wg-heading">Featured Case Studies (01–04)</h2>
+      <p class="wg-sub">Click any project card — or any device above — to open the full architecture, schematic &amp; engineering dossier.</p>
     </div>
   </div>`;
 
-  const spreadsHtml = `<div class="wd-spreads">${CAROUSEL_ITEMS.map((p, idx) => {
-    const show = activeWorkFilter === "all" || activeWorkFilter === String(idx);
-    const metricsHtml = (p.metrics || []).map(m => `<div class="wd-mchip"><b>${m.v}</b><span>${m.l}</span></div>`).join("");
-    const schemRows = (p.schem?.rows || []).map(([k, d, cls, badge]) =>
-      `<div class="wd-schem-row"><div><b>${k}</b> — <span style="color:#5A4C38">${d}</span></div><span class="wd-schem-pill ${cls}">${badge}</span></div>`).join("");
-    return `<article class="wd-sheet" id="case-${p.key}" ${show ? "" : "hidden"}>
-      <div class="wd-tape" aria-hidden="true"></div>
-      <div class="wd-sheet-head">
-        <div class="wd-head-left">
-          <div class="wd-meta-row">
-            <span class="wd-num">Case Study ${p.num}</span>
-            <span class="wg-status ${p.statusType || ""}">${p.status}</span>
-          </div>
-          <h3 class="wd-title">${p.tagline} — ${p.title}</h3>
-          <p class="wd-intro">${p.intro}</p>
+  const cardsHtml = `<div class="wg-cards">${CAROUSEL_ITEMS.map((p, idx) => {
+    const metricLine = (p.metrics || []).slice(0, 2).map(m => `${m.v} ${m.l}`).join(" · ");
+    const topTags = (p.stack || []).slice(0, 3).map(t => `<span class="wg-tag">${t}</span>`).join("");
+    return `<button type="button" class="wg-card" data-proj-idx="${idx}" aria-label="Open case study ${p.num}: ${p.tagline}">
+      <div>
+        <div class="wg-top">
+          <span class="wg-num">Case Study ${p.num}</span>
+          <span class="wg-status ${p.statusType || ""}">${p.status}</span>
         </div>
-        <div class="wd-metrics">${metricsHtml}</div>
+        <h3 class="wg-title">${p.tagline}</h3>
+        ${metricLine ? `<p class="wg-metric-line">${metricLine}</p>` : ""}
+        <p class="wg-summary">${p.intro}</p>
       </div>
-      <div class="wd-body">
-        <div class="wd-col">
-          <div class="wd-blk">
-            <h4 class="wd-blk-h">2 · Problem &amp; Context</h4>
-            <p class="wd-blk-p">${p.problem}</p>
-          </div>
-          <div class="wd-blk">
-            <h4 class="wd-blk-h">3 · My Role &amp; Contribution</h4>
-            <p class="wd-blk-p">${p.role}</p>
-          </div>
-          <div class="wd-blk">
-            <h4 class="wd-blk-h">6 · Technical Decisions &amp; Edge Cases</h4>
-            <p class="wd-blk-p">${p.design}</p>
-          </div>
-          <div class="wd-blk">
-            <h4 class="wd-blk-h">7 · Results &amp; Delivery Status</h4>
-            <p class="wd-blk-p"><strong>${p.outcomeH}</strong>\n${p.outcomeP}</p>
-          </div>
-        </div>
-        <div class="wd-col">
-          <div class="pm-arch">
-            <p class="pm-arch-h">4 · System Architecture &amp; Exception Paths</p>
-            ${renderArchHtml(p.arch)}
-          </div>
-          <div class="wd-visual">
-            <div class="wd-visual-top">
-              <img class="wd-visual-sticker" src="${p.img}" alt="${p.alt}">
-              <div>
-                <p class="wd-visual-cap">5 · Interface &amp; Workflow Schematic — ${p.schem?.cap || ""}</p>
-                <p class="wd-visual-sub">${p.schem?.sub || ""}</p>
-              </div>
-            </div>
-            <div class="wd-schem">${schemRows}</div>
-          </div>
-        </div>
+      <div class="wg-foot">
+        <div class="wg-tags">${topTags}</div>
+        <span class="wg-cta">Open case study ↗</span>
       </div>
-      <div class="wd-foot">
-        <div class="wd-tags">${(p.stack || []).map(t => `<span class="wd-tag">${t}</span>`).join("")}</div>
-        <button type="button" class="wd-open-modal" data-proj-idx="${idx}">Inspect in modal dossier ↗</button>
-      </div>
-    </article>`;
+    </button>`;
   }).join("")}</div>`;
 
   const otherHtml = `<section id="otherToolsSection" aria-label="Other things I have built">
@@ -3377,13 +3336,8 @@ function renderWorkGrid(){
     <p class="pw-note">Professional engineering systems sit above. Everything below is the personal notebook — cities, travel diaries on Substack, interactive keepsakes, films, vinyl &amp; bullet-journal pages.</p>
   </div>`;
 
-  host.innerHTML = tabsHtml + spreadsHtml + otherHtml + personalDivider;
-  $$(".wd-tab", host).forEach(btn => btn.addEventListener("click", () => {
-    activeWorkFilter = btn.dataset.filter || "all";
-    renderWorkGrid();
-    layout();
-  }));
-  $$(".wd-open-modal", host).forEach(btn => btn.addEventListener("click", () => openProjModal(Number(btn.dataset.projIdx))));
+  host.innerHTML = headHtml + cardsHtml + otherHtml + personalDivider;
+  $$(".wg-card", host).forEach(btn => btn.addEventListener("click", () => openProjModal(Number(btn.dataset.projIdx))));
 }
 
 function openProjModal(idx){
@@ -3391,18 +3345,31 @@ function openProjModal(idx){
   const p = CAROUSEL_ITEMS[pmIdx], m = $("#projModal");
   $("#pmSticker").src = p.img;
   $("#pmSticker").alt = p.alt || p.title;
-  $("#pmNum").textContent = p.num;
+  $("#pmNum").textContent = `Case Study ${p.num}`;
   const stEl = $("#pmStatus");
   stEl.textContent = p.status || "";
   stEl.className = `wg-status ${p.statusType || ""}`;
   stEl.style.display = p.status ? "inline-flex" : "none";
-  $("#pmTitle").textContent = p.title;
+  $("#pmTitle").textContent = `${p.tagline} — ${p.title}`;
   $("#pmTag").textContent = p.tagline;
   $("#pmStack").innerHTML = (p.stack || []).map(s => `<span class="pm-pill">${s}</span>`).join("");
-  $("#pmOutcome").style.display = p.outcomeH ? "block" : "none";
-  $("#pmOutcomeK").textContent = p.outcomeK || "";
-  $("#pmOutcomeH").textContent = p.outcomeH || "";
-  $("#pmOutcomeP").textContent = p.outcomeP || "";
+  const introEl = $("#pmIntro");
+  introEl.textContent = p.intro || "";
+  introEl.style.display = p.intro ? "block" : "none";
+  const metEl = $("#pmMetrics");
+  if (p.metrics && p.metrics.length){
+    metEl.style.display = "flex";
+    metEl.innerHTML = p.metrics.map(mt => `<div class="pm-mchip"><b>${mt.v}</b><span>${mt.l}</span></div>`).join("");
+  } else {
+    metEl.style.display = "none";
+    metEl.innerHTML = "";
+  }
+  const secList = [];
+  if (p.problem) secList.push({h: "2 · Problem & Context", p: p.problem});
+  if (p.role) secList.push({h: "3 · My Role & Contribution", p: p.role});
+  const baseSecs = secList.length ? secList : (p.sections || []);
+  $("#pmSections").innerHTML = baseSecs.map(sec =>
+    `<div><p class="pm-sec-h">${sec.h}</p><p class="pm-sec-p">${sec.p}</p></div>`).join("");
   const archEl = $("#pmArch"), archBody = $("#pmArchBody");
   if (p.arch && p.arch.nodes){
     archEl.style.display = "block";
@@ -3411,8 +3378,19 @@ function openProjModal(idx){
     archEl.style.display = "none";
     archBody.innerHTML = "";
   }
-  $("#pmSections").innerHTML = (p.sections || []).map(sec =>
-    `<div><p class="pm-sec-h">${sec.h}</p><p class="pm-sec-p">${sec.p}</p></div>`).join("");
+  const schEl = $("#pmSchem");
+  if (p.schem && p.schem.rows){
+    schEl.style.display = "flex";
+    $("#pmSchemImg").src = p.img;
+    $("#pmSchemImg").alt = p.alt || p.title;
+    $("#pmSchemCap").textContent = `5 · Interface & Workflow Schematic — ${p.schem.cap || ""}`;
+    $("#pmSchemSub").textContent = p.schem.sub || "";
+    $("#pmSchemRows").innerHTML = p.schem.rows.map(([k, d, cls, badge]) =>
+      `<div class="wd-schem-row"><div><b>${k}</b> — <span style="color:#5A4C38">${d}</span></div><span class="wd-schem-pill ${cls}">${badge}</span></div>`).join("");
+  } else {
+    schEl.style.display = "none";
+    $("#pmSchemRows").innerHTML = "";
+  }
   const dBox = $("#pmDesign"), fBox = $("#pmFlow");
   if (p.design){
     dBox.style.display = "block";
@@ -3427,6 +3405,10 @@ function openProjModal(idx){
   } else {
     dBox.style.display = "none";
   }
+  $("#pmOutcome").style.display = p.outcomeH ? "block" : "none";
+  $("#pmOutcomeK").textContent = `7 · ${p.outcomeK || "Results & Delivery Status"}`;
+  $("#pmOutcomeH").textContent = p.outcomeH || "";
+  $("#pmOutcomeP").textContent = p.outcomeP || "";
   const tGrid = $("#pmToolsGrid");
   if (p.tools){
     tGrid.style.display = "grid";
