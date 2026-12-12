@@ -626,14 +626,22 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   html.mobile .hero-pills span{font-size:10px;padding:2px 8px}
   html.mobile .hero-cta{font-size:11px;padding:5px 11px}
 
-  /* Compact Scannable Case Study Cards (#workGrid — full 7-part dossiers open in #projModal) */
+  /* Collapsible Featured Case Studies & Secondary Tools (#workGrid) */
   #workGrid{position:absolute;left:140px;top:1845px;width:1160px;z-index:2;color:#2B2118}
-  .wg-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-  .wg-heading{font-family:var(--nib);font-weight:600;font-size:26px;color:#231A13;margin:0}
-  .wg-sub{font-family:var(--areal);font-size:13.5px;color:#5A4C38;margin:0}
+  .wg-acc{background:#FCF7EE;border:1px solid rgba(55,46,33,.18);border-radius:18px;padding:18px 22px;box-sizing:border-box;box-shadow:0 8px 22px rgba(55,46,33,.06)}
+  .wg-acc-toggle{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;width:100%;padding:0;border:0;background:transparent;text-align:left;color:inherit;font:inherit;cursor:pointer}
+  .wg-acc-toggle:focus-visible{outline:2px solid #2B2118;outline-offset:4px;border-radius:10px}
+  .wg-head-copy{flex:1 1 320px;min-width:0}
+  .wg-heading{font-family:var(--nib);font-weight:600;font-size:25px;color:#231A13;margin:0}
+  .wg-sub{font-family:var(--areal);font-size:13.5px;color:#5A4C38;margin:4px 0 0}
+  .wg-acc-right{display:flex;align-items:center;gap:8px;flex:0 0 auto;flex-wrap:wrap}
+  .wg-acc-pill{font-family:var(--areal-mono);font-size:11px;font-weight:600;color:#2B2118;background:#F3EBD9;border:1px solid rgba(55,46,33,.24);border-radius:999px;padding:6px 13px;white-space:nowrap;transition:background 150ms ease}
+  .wg-acc-toggle:hover .wg-acc-pill{background:#E8DBC4}
+  .wg-body{margin-top:16px;padding-top:16px;border-top:1.5px dashed rgba(55,46,33,.16)}
+  .wg-body[hidden]{display:none}
   .wg-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
-  .wg-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;width:100%;min-width:0;max-width:100%;text-align:left;background-color:#FCF7EE;background-image:radial-gradient(rgba(148,133,110,.22) 1px,transparent 1px);background-size:18px 18px;border:1px solid rgba(55,46,33,.18);border-radius:16px;padding:20px 22px 18px;box-sizing:border-box;box-shadow:0 8px 22px rgba(55,46,33,.06);cursor:pointer;color:inherit;font:inherit;transition:transform 170ms ease,box-shadow 170ms ease,border-color 170ms ease}
-  .wg-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(55,46,33,.11);border-color:rgba(120,91,43,.45)}
+  .wg-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:12px;width:100%;min-width:0;max-width:100%;text-align:left;background-color:#FFFDF9;background-image:radial-gradient(rgba(148,133,110,.2) 1px,transparent 1px);background-size:18px 18px;border:1px solid rgba(55,46,33,.16);border-radius:16px;padding:18px 20px 16px;box-sizing:border-box;box-shadow:0 6px 18px rgba(55,46,33,.05);cursor:pointer;color:inherit;font:inherit;transition:transform 170ms ease,box-shadow 170ms ease,border-color 170ms ease}
+  .wg-card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(55,46,33,.1);border-color:rgba(120,91,43,.45)}
   .wg-card:focus-visible{outline:2px solid #2B2118;outline-offset:3px}
   .wg-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
   .wg-num{font-family:var(--areal-mono);font-size:11px;font-weight:600;color:#6E5124;letter-spacing:.06em;text-transform:uppercase}
@@ -660,11 +668,10 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   .wd-schem-pill.ok{background:#DFF1E6;color:#1B5231}
   .wd-schem-pill.warn{background:#FCE5D2;color:#7C3812}
 
-  /* Secondary Section: Other Things I've Built (6 specific tools) */
-  #otherToolsSection{margin-top:28px;background:#FAF3E7;border:1px solid rgba(55,46,33,.16);border-radius:18px;padding:20px 24px 22px;box-sizing:border-box}
-  .ot-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
-  .ot-title{font-family:var(--nib);font-weight:600;font-size:23px;color:#231A13;margin:0}
-  .ot-sub{font-family:var(--areal);font-size:13px;color:#5A4C38;margin:0}
+  /* Secondary Section: Other Things I've Built (collapsible, collapsed by default) */
+  #otherToolsSection{margin-top:18px;background:#FAF3E7;border:1px solid rgba(55,46,33,.16);border-radius:18px;padding:18px 22px;box-sizing:border-box}
+  .ot-title{font-family:var(--nib);font-weight:600;font-size:22px;color:#231A13;margin:0}
+  .ot-sub{font-family:var(--areal);font-size:13px;color:#5A4C38;margin:4px 0 0}
   .ot-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .ot-card{background:#FFFDF9;border:1px solid rgba(55,46,33,.14);border-radius:12px;padding:13px 15px;box-shadow:0 4px 12px rgba(55,46,33,.04);display:flex;flex-direction:column;gap:5px;min-width:0;max-width:100%}
   .ot-card-h{font-family:var(--nib);font-weight:600;font-size:16px;color:#231A13;margin:0}
@@ -672,18 +679,20 @@ html.mobile #s2Copy.opt-final{margin-left:0}
   .ot-card-p{font-family:var(--areal);font-size:12.5px;line-height:1.45;color:#3D3022;margin:0}
 
   /* Clear Boundary Band -> Part II: Personal & Travel */
-  #personalWing{margin-top:32px;padding:18px 24px;border-top:2px dashed rgba(55,46,33,.24);border-bottom:2px dashed rgba(55,46,33,.24);background:linear-gradient(90deg,rgba(250,243,231,.65),rgba(255,253,249,.9),rgba(250,243,231,.65));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:12px;box-sizing:border-box}
+  #personalWing{margin-top:28px;padding:18px 24px;border-top:2px dashed rgba(55,46,33,.24);border-bottom:2px dashed rgba(55,46,33,.24);background:linear-gradient(90deg,rgba(250,243,231,.65),rgba(255,253,249,.9),rgba(250,243,231,.65));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-radius:12px;box-sizing:border-box}
   .pw-eyebrow{font-family:var(--areal-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6E5124;margin:0 0 3px}
   .pw-title{font-family:var(--nib);font-weight:600;font-size:22px;color:#231A13;margin:0}
   .pw-note{font-family:var(--areal);font-size:13px;color:#4B3E31;margin:0;max-width:520px}
 
   html.mobile #workGrid{padding:0 16px;box-sizing:border-box;width:100%;max-width:100%}
-  html.mobile .wg-heading{font-size:22px}
-  html.mobile .wg-cards{grid-template-columns:minmax(0,1fr);gap:14px}
-  html.mobile .wg-card{padding:16px 15px 14px;overflow:hidden}
-  html.mobile .wg-title{font-size:18.5px}
+  html.mobile .wg-acc{padding:15px 15px}
+  html.mobile .wg-heading{font-size:20px}
+  html.mobile .ot-title{font-size:19px}
+  html.mobile .wg-cards{grid-template-columns:minmax(0,1fr);gap:12px}
+  html.mobile .wg-card{padding:15px 14px 13px;overflow:hidden}
+  html.mobile .wg-title{font-size:18px}
   html.mobile .wd-schem-row{flex-wrap:wrap}
-  html.mobile #otherToolsSection{padding:18px 15px}
+  html.mobile #otherToolsSection{padding:15px 15px}
   html.mobile .ot-grid{grid-template-columns:minmax(0,1fr);gap:10px}
   html.mobile #personalWing{padding:16px}
 
@@ -3286,14 +3295,8 @@ function renderArchHtml(arch){
 function renderWorkGrid(){
   const host = $("#workGrid");
   if (!host) return;
-  const headHtml = `<div class="wg-head">
-    <div>
-      <h2 class="wg-heading">Featured Case Studies (01–04)</h2>
-      <p class="wg-sub">Click any project card — or any device above — to open the full architecture, schematic &amp; engineering dossier.</p>
-    </div>
-  </div>`;
 
-  const cardsHtml = `<div class="wg-cards">${CAROUSEL_ITEMS.map((p, idx) => {
+  const cardsMarkup = CAROUSEL_ITEMS.map((p, idx) => {
     const metricLine = (p.metrics || []).slice(0, 2).map(m => `${m.v} ${m.l}`).join(" · ");
     const topTags = (p.stack || []).slice(0, 3).map(t => `<span class="wg-tag">${t}</span>`).join("");
     return `<button type="button" class="wg-card" data-proj-idx="${idx}" aria-label="Open case study ${p.num}: ${p.tagline}">
@@ -3311,21 +3314,41 @@ function renderWorkGrid(){
         <span class="wg-cta">Open case study ↗</span>
       </div>
     </button>`;
-  }).join("")}</div>`;
+  }).join("");
+
+  const featuredHtml = `<section id="wgFeaturedSection" class="wg-acc" aria-label="Featured Case Studies">
+    <button type="button" id="wgFeaturedToggle" class="wg-acc-toggle" aria-expanded="false" aria-controls="wgFeaturedBody">
+      <div class="wg-head-copy">
+        <h2 class="wg-heading">Featured Case Studies (01–04)</h2>
+        <p class="wg-sub">4 production &amp; internal systems — click any device above, or expand to browse summary cards.</p>
+      </div>
+      <div class="wg-acc-right">
+        <span class="wg-acc-pill" data-acc-label>Show 4 systems +</span>
+      </div>
+    </button>
+    <div id="wgFeaturedBody" class="wg-body" hidden>
+      <div class="wg-cards">${cardsMarkup}</div>
+    </div>
+  </section>`;
 
   const otherHtml = `<section id="otherToolsSection" aria-label="Other things I have built">
-    <div class="ot-head">
-      <div>
+    <button type="button" id="otToggle" class="wg-acc-toggle" aria-expanded="false" aria-controls="otBody">
+      <div class="wg-head-copy">
         <h3 class="ot-title">Other things I’ve built</h3>
         <p class="ot-sub">Six focused internal tools built for support, operations, risk, CRM, and document workflows.</p>
       </div>
-      <span class="wg-status">Secondary Engineering Work</span>
+      <div class="wg-acc-right">
+        <span class="wg-status">Secondary Work</span>
+        <span class="wg-acc-pill" data-acc-label>Show 6 tools +</span>
+      </div>
+    </button>
+    <div id="otBody" class="wg-body" hidden>
+      <div class="ot-grid">${OTHER_TOOLS.map(t => `<article class="ot-card">
+        <p class="ot-card-tag">${t.tag}</p>
+        <h4 class="ot-card-h">${t.t}</h4>
+        <p class="ot-card-p">${t.b}</p>
+      </article>`).join("")}</div>
     </div>
-    <div class="ot-grid">${OTHER_TOOLS.map(t => `<article class="ot-card">
-      <p class="ot-card-tag">${t.tag}</p>
-      <h4 class="ot-card-h">${t.t}</h4>
-      <p class="ot-card-p">${t.b}</p>
-    </article>`).join("")}</div>
   </section>`;
 
   const personalDivider = `<div id="personalWing" role="region" aria-label="Part II Personal Side">
@@ -3336,7 +3359,23 @@ function renderWorkGrid(){
     <p class="pw-note">Professional engineering systems sit above. Everything below is the personal notebook — cities, travel diaries on Substack, interactive keepsakes, films, vinyl &amp; bullet-journal pages.</p>
   </div>`;
 
-  host.innerHTML = headHtml + cardsHtml + otherHtml + personalDivider;
+  host.innerHTML = featuredHtml + otherHtml + personalDivider;
+
+  const wireToggle = (btnId, bodyId, openText, closedText) => {
+    const btn = document.getElementById(btnId), body = document.getElementById(bodyId);
+    if (!btn || !body) return;
+    btn.addEventListener("click", () => {
+      const next = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(next));
+      body.hidden = !next;
+      const lbl = btn.querySelector("[data-acc-label]");
+      if (lbl) lbl.textContent = next ? openText : closedText;
+      layout();
+    });
+  };
+  wireToggle("wgFeaturedToggle", "wgFeaturedBody", "Hide systems −", "Show 4 systems +");
+  wireToggle("otToggle", "otBody", "Hide tools −", "Show 6 tools +");
+
   $$(".wg-card", host).forEach(btn => btn.addEventListener("click", () => openProjModal(Number(btn.dataset.projIdx))));
 }
 
